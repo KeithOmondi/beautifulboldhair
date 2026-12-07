@@ -11,10 +11,10 @@ const staticPreviews = () => ({
     if (!process.env.VERCEL) return html
     const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''
     return html
-      .replaceAll('__OG_TITLE__', 'Beautifully Bold Hair | Book online')
+      .replaceAll('__OG_TITLE__', 'Zelvani Hair Studio | Book online')
       .replaceAll('__OG_DESC__', 'Book your appointment online or shop wigs and hair. Instant confirmation.')
       .replaceAll('__OG_URL__', site)
-      .replaceAll('__OG_IMAGE__', `${site}/bbh-icon.png`)
+      .replaceAll('__OG_IMAGE__', `${site}/brand-mark.svg`)
   },
 })
 
