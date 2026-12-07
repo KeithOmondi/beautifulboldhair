@@ -238,7 +238,7 @@ export default function PaymentsLedgerPage() {
                           <td className="px-4 py-3 font-medium">{r.clientName ?? <span className="font-normal text-stone-400">Not linked to a client</span>}</td>
                           <td className="px-4 py-3 whitespace-nowrap text-stone-600">{r.phone ?? "—"}</td>
                           <td className="px-4 py-3 font-mono text-xs">{r.receipt ?? (r.method === "MPESA" ? <span className="text-amber-700">No code recorded</span> : "—")}</td>
-                          <td className="px-4 py-3 whitespace-nowrap"><Badge tone={r.kind === "REFUND" ? "red" : r.kind === "DEPOSIT" && !r.paidInFull ? "gold" : "green"}>{kindLabel(r)}</Badge> <span className="text-xs text-stone-500">{METHOD_LABEL[r.method]}</span></td>
+                          <td className="px-4 py-3 whitespace-nowrap"><Badge tone={r.kind === "REFUND" ? "red" : r.kind === "DEPOSIT" && !r.paidInFull ? "brand" : "green"}>{kindLabel(r)}</Badge> <span className="text-xs text-stone-500">{METHOD_LABEL[r.method]}</span></td>
                           <td className={`px-4 py-3 text-right font-semibold tabular-nums ${r.amount < 0 ? "text-red-600" : ""}`}>{money(r.amount)}</td>
                         </tr>
                       ))}
@@ -292,7 +292,7 @@ export default function PaymentsLedgerPage() {
                         <span className="block text-xs text-stone-500">{fmtDateTime(a.at)} · {money(a.amount)}{a.reason ? ` · ${a.reason}` : ""}</span>
                       </span>
                       <Badge tone={s.tone}>{s.text}</Badge>
-                      <a href={`tel:${a.phone}`} className="text-sm font-medium text-gold-700 hover:underline">Call</a>
+                      <a href={`tel:${a.phone}`} className="text-sm font-medium text-brand-700 hover:underline">Call</a>
                     </li>
                   );
                 })}

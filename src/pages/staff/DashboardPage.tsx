@@ -64,7 +64,7 @@ export default function DashboardPage() {
         <Card className="lg:col-span-2" padded={false}>
           <div className="flex items-center justify-between px-5 pt-5">
             <h2 className="text-lg font-semibold">{isCurrentMonth ? "Coming up today" : "Today"}</h2>
-            <Link to="/app/calendar" className="text-sm text-gold-700 hover:underline">Open calendar</Link>
+            <Link to="/app/calendar" className="text-sm text-brand-700 hover:underline">Open calendar</Link>
           </div>
           {d.agenda.length === 0 ? (
             <Empty title="Nothing left today" hint="New bookings will appear here." />
@@ -112,7 +112,7 @@ function RankCard({ title, rows }: { title: string; rows: Array<{ name: string; 
           {rows.map((r) => (
             <li key={r.name}>
               <div className="flex justify-between text-sm"><span className="truncate pr-2 font-medium">{r.name}</span><span className="tabular-nums text-stone-600">{money(r.revenue)}</span></div>
-              <div className="mt-1 h-1.5 rounded-full bg-stone-100"><div className="h-full rounded-full bg-gold-400" style={{ width: `${(r.revenue / max) * 100}%` }} /></div>
+              <div className="mt-1 h-1.5 rounded-full bg-stone-100"><div className="h-full rounded-full bg-brand-400" style={{ width: `${(r.revenue / max) * 100}%` }} /></div>
               <p className="mt-0.5 text-xs text-stone-500">{r.count} booking{r.count === 1 ? "" : "s"}</p>
             </li>
           ))}
@@ -139,7 +139,7 @@ function BarChart({ data }: { data: Array<{ date: string; revenue: number }> }) 
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Income per day, last 14 days. Total ${money(total)}.`} className="w-full">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#e9e1d0" strokeDasharray={t === 0 ? undefined : "3 3"} />
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#ecdfd5" strokeDasharray={t === 0 ? undefined : "3 3"} />
             <text x={pad.l - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#78716c">{moneyShort(t)}</text>
           </g>
         ))}
@@ -148,7 +148,7 @@ function BarChart({ data }: { data: Array<{ date: string; revenue: number }> }) 
           const h = Math.max(0, y(0) - y(d.revenue));
           return (
             <g key={d.date}>
-              <rect x={x} y={y(d.revenue)} width={bw * 0.64} height={h} rx={3} fill={d.date === todayStr() ? "#a9761c" : "#d9a93c"}>
+              <rect x={x} y={y(d.revenue)} width={bw * 0.64} height={h} rx={3} fill={d.date === todayStr() ? "#b34f2f" : "#e2815c"}>
                 <title>{`${fmtDateShort(d.date)}: ${money(d.revenue)}`}</title>
               </rect>
               {(i % 2 === 0 || data.length < 8) && <text x={x + bw * 0.32} y={H - 10} textAnchor="middle" fontSize="11" fill="#78716c">{fmtDateShort(d.date).split(" ").slice(-2).join(" ")}</text>}

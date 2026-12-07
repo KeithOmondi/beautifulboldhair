@@ -15,7 +15,7 @@ export const cx = (...parts: Array<string | false | null | undefined>) => parts.
 /* ─── Button ─────────────────────────────────────────────────────────── */
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "gold" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "brand" | "outline" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
   icon?: ReactNode;
@@ -23,7 +23,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const buttonStyles = {
   primary: "bg-ink text-white hover:bg-stone-800 disabled:bg-stone-400",
-  gold: "bg-gold-400 text-ink hover:bg-gold-300 disabled:bg-gold-100 disabled:text-stone-400",
+  brand: "bg-brand-400 text-ink hover:bg-brand-300 disabled:bg-brand-100 disabled:text-stone-400",
   outline: "border border-line bg-white text-stone-800 hover:bg-stone-50 disabled:text-stone-400",
   ghost: "text-stone-700 hover:bg-stone-100 disabled:text-stone-400",
   danger: "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300",
@@ -51,7 +51,7 @@ export function Button({ variant = "primary", size = "md", loading, icon, childr
 /* ─── Form fields ────────────────────────────────────────────────────── */
 
 const fieldBase =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-200 disabled:bg-stone-50 disabled:text-stone-500";
+  "w-full rounded-lg border border-line bg-white px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 disabled:bg-stone-50 disabled:text-stone-500";
 
 export function Field({ label, hint, error, children }: { label: string; hint?: ReactNode; error?: string | undefined; children: (id: string) => ReactNode }) {
   const id = useId();
@@ -92,7 +92,7 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cx("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-gold-500" : "bg-stone-300")}
+        className={cx("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-brand-500" : "bg-stone-300")}
       >
         <span className={cx("absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
       </button>
@@ -108,7 +108,7 @@ export function Card({ children, className, padded = true }: { children: ReactNo
 
 const badgeTones = {
   gray: "bg-stone-100 text-stone-700",
-  gold: "bg-gold-100 text-gold-800",
+  brand: "bg-brand-100 text-brand-800",
   green: "bg-emerald-50 text-emerald-700",
   red: "bg-red-50 text-red-700",
   blue: "bg-sky-50 text-sky-700",
@@ -130,7 +130,7 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
 export function Empty({ icon, title, hint, action }: { icon?: ReactNode; title: string; hint?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
-      {icon && <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-gold-50 text-gold-600">{icon}</div>}
+      {icon && <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">{icon}</div>}
       <p className="font-medium text-stone-800">{title}</p>
       {hint && <p className="mt-1 max-w-sm text-sm text-stone-500">{hint}</p>}
       {action && <div className="mt-4">{action}</div>}
@@ -179,7 +179,7 @@ export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; on
           onClick={() => onChange(t.id)}
           className={cx(
             "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
-            value === t.id ? "border-gold-500 text-ink" : "border-transparent text-stone-500 hover:text-stone-800",
+            value === t.id ? "border-brand-500 text-ink" : "border-transparent text-stone-500 hover:text-stone-800",
           )}
         >
           {t.label}
@@ -245,7 +245,7 @@ export function Confirm({ open, title, body, confirmLabel = "Confirm", danger, l
 
 export function Avatar({ name, className }: { name: string; className?: string }) {
   const initials = name.split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("");
-  return <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gold-100 text-sm font-semibold text-gold-800", className)}>{initials}</span>;
+  return <span className={cx("inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800", className)}>{initials}</span>;
 }
 
 export const statusTone = (s: string): keyof typeof badgeTones =>

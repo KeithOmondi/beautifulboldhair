@@ -32,7 +32,7 @@ export default function PayrollPage() {
 
   return (
     <div>
-      <PageHeader title="Payroll" subtitle="Monthly pay from salaries and commission on completed, paid appointments." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setGenerating(true)}>Run payroll</Button>} />
+      <PageHeader title="Payroll" subtitle="Monthly pay from salaries and commission on completed, paid appointments." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setGenerating(true)}>Run payroll</Button>} />
       {q.isLoading ? <Spinner /> : q.data?.length === 0 ? (
         <Card><Empty icon={<Coins className="size-6" />} title="No payroll runs yet" hint="Run payroll for a month to see what each person is owed." /></Card>
       ) : (
@@ -49,7 +49,7 @@ export default function PayrollPage() {
                   </div>
                   <div className="flex items-center gap-4">
                     <span className="text-sm text-stone-500">Total <strong className="text-base text-ink">{money(total)}</strong></span>
-                    {!run.locked && <Button size="sm" variant="gold" onClick={() => setApproving(run)}>Approve & lock</Button>}
+                    {!run.locked && <Button size="sm" variant="brand" onClick={() => setApproving(run)}>Approve & lock</Button>}
                   </div>
                 </div>
                 <div className="overflow-x-auto">
@@ -67,7 +67,7 @@ export default function PayrollPage() {
                             <td className="px-3 py-3 text-right tabular-nums">{money(l.commission)}</td>
                             <td className="px-3 py-3 text-right tabular-nums" title={l.adjustments.map((a) => `${a.type.toLowerCase()} ${a.amount}${a.note ? ` (${a.note})` : ""}`).join(", ")}>{adj === 0 ? "—" : `${adj > 0 ? "+" : "−"} ${money(Math.abs(adj))}`}</td>
                             <td className="px-5 py-3 text-right font-semibold tabular-nums">{money(l.finalAmount)}</td>
-                            <td className="pr-4 text-right">{!run.locked && <button onClick={() => setAdjusting({ run, line: l })} className="text-xs text-gold-700 hover:underline">Adjust</button>}</td>
+                            <td className="pr-4 text-right">{!run.locked && <button onClick={() => setAdjusting({ run, line: l })} className="text-xs text-brand-700 hover:underline">Adjust</button>}</td>
                           </tr>
                         );
                       })}
@@ -94,7 +94,7 @@ function GenerateDialog({ onClose }: { onClose: () => void }) {
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["payroll"] }); toast.success("Payroll created"); onClose(); },
   });
   return (
-    <Modal open onClose={onClose} title="Run payroll" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={m.isPending} onClick={() => m.mutate()}>Create draft</Button></>}>
+    <Modal open onClose={onClose} title="Run payroll" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={m.isPending} onClick={() => m.mutate()}>Create draft</Button></>}>
       {m.isError && <div className="mb-3"><ErrorNote>{errorMessage(m.error)}</ErrorNote></div>}
       <Input label="Month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} hint="Uses completed and fully paid appointments in that month." />
     </Modal>
@@ -109,7 +109,7 @@ function AdjustDialog({ run, line, onClose }: { run: Run; line: Line; onClose: (
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["payroll"] }); toast.success("Adjustment added"); onClose(); },
   });
   return (
-    <Modal open onClose={onClose} title={`Adjust pay · ${line.staff.name}`} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={m.isPending} onClick={() => m.mutate()}>Add</Button></>}>
+    <Modal open onClose={onClose} title={`Adjust pay · ${line.staff.name}`} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={m.isPending} onClick={() => m.mutate()}>Add</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); m.mutate(); }} className="space-y-4">
         {m.isError && <ErrorNote>{errorMessage(m.error)}</ErrorNote>}
         <Select label="Type" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>

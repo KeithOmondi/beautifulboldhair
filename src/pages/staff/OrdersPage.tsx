@@ -16,9 +16,9 @@ interface Order {
   payments: Array<{ id: string; amount: number; method: "CASH" | "MPESA" | "CARD"; mpesaReceipt: string | null; paidAt: string }>;
 }
 
-const STATUS: Record<Status, { label: (o: Order) => string; tone: "amber" | "gold" | "green" | "gray" | "red" }> = {
+const STATUS: Record<Status, { label: (o: Order) => string; tone: "amber" | "brand" | "green" | "gray" | "red" }> = {
   PENDING_PAYMENT: { label: () => "Awaiting M-Pesa", tone: "amber" },
-  CONFIRMED: { label: () => "New", tone: "gold" },
+  CONFIRMED: { label: () => "New", tone: "brand" },
   READY: { label: (o) => (o.fulfilment === "DELIVERY" ? "Out for delivery" : "Ready to collect"), tone: "green" },
   COMPLETED: { label: (o) => (o.fulfilment === "DELIVERY" ? "Delivered" : "Collected"), tone: "gray" },
   CANCELLED: { label: () => "Cancelled", tone: "red" },
@@ -62,7 +62,7 @@ export default function OrdersPage() {
             {shown.map((o) => (
               <li key={o.id}>
                 <button type="button" onClick={() => setOpen(o.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-cream/60 sm:px-5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-50 text-gold-700">{o.fulfilment === "DELIVERY" ? <Truck className="size-5" aria-hidden /> : <Store className="size-5" aria-hidden />}</span>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">{o.fulfilment === "DELIVERY" ? <Truck className="size-5" aria-hidden /> : <Store className="size-5" aria-hidden />}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-ink">{o.label} · {o.name}</span>
                     <span className="block truncate text-xs text-stone-500">{fmtDateTime(o.createdAt)} · {o.items.reduce((n, i) => n + i.quantity, 0)} item{o.items.reduce((n, i) => n + i.quantity, 0) === 1 ? "" : "s"} · {o.paymentStatus === "PAID" ? "Paid" : o.payMethod === "ON_DELIVERY" ? "Pay on " + (o.fulfilment === "DELIVERY" ? "delivery" : "collection") : "Unpaid"}</span>
@@ -118,7 +118,7 @@ function OrderDialog({ order: o, onClose }: { order: Order; onClose: () => void 
         <div className="grid gap-4 text-sm sm:grid-cols-2">
           <div>
             <p className="font-medium text-ink">{o.name}</p>
-            <a href={telHref(o.phone)} className="mt-0.5 inline-flex items-center gap-1.5 text-gold-700 hover:underline"><Phone className="size-3.5" aria-hidden />{o.phone}</a>
+            <a href={telHref(o.phone)} className="mt-0.5 inline-flex items-center gap-1.5 text-brand-700 hover:underline"><Phone className="size-3.5" aria-hidden />{o.phone}</a>
             {o.email && <p className="text-stone-500">{o.email}</p>}
           </div>
           <div>
@@ -153,7 +153,7 @@ function OrderDialog({ order: o, onClose }: { order: Order; onClose: () => void 
           <div className="rounded-lg border border-amber-300 bg-amber-50 p-3">
             <p className="mb-2 text-sm font-medium text-amber-900">{reopenable ? `Closed because M-Pesa never confirmed it. If the customer paid ${money(o.total)}, record it to reopen the order.` : `${money(o.total)} still to collect`}</p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="gold" icon={<Banknote className="size-4" />} onClick={() => setPaying("CASH")}>Took cash</Button>
+              <Button size="sm" variant="brand" icon={<Banknote className="size-4" />} onClick={() => setPaying("CASH")}>Took cash</Button>
               <Button size="sm" variant="outline" icon={<Smartphone className="size-4" />} onClick={() => setPaying("MPESA")}>Paid by M-Pesa</Button>
             </div>
           </div>
@@ -162,7 +162,7 @@ function OrderDialog({ order: o, onClose }: { order: Order; onClose: () => void 
           <div className="space-y-3 rounded-lg border border-line p-3">
             <p className="text-sm font-medium">{paying === "CASH" ? `Confirm you received ${money(o.total)} in cash` : "Enter the M-Pesa code from the customer's message"}</p>
             {paying === "MPESA" && <Input label="M-Pesa code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="e.g. UJV7C02CTC" />}
-            <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setPaying(null)}>Back</Button><Button size="sm" variant="gold" loading={pay.isPending} disabled={paying === "MPESA" && code.trim().length < 6} onClick={() => pay.mutate()}>Record payment</Button></div>
+            <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setPaying(null)}>Back</Button><Button size="sm" variant="brand" loading={pay.isPending} disabled={paying === "MPESA" && code.trim().length < 6} onClick={() => pay.mutate()}>Record payment</Button></div>
           </div>
         )}
 
@@ -170,7 +170,7 @@ function OrderDialog({ order: o, onClose }: { order: Order; onClose: () => void 
           <div className="space-y-3 rounded-lg border border-red-200 bg-red-50 p-3">
             <Input label="Why is it being cancelled?" value={reason} onChange={(e) => setReason(e.target.value)} />
             <p className="text-xs text-red-700">The items go back into stock{o.paymentStatus === "PAID" ? ", and you'll need to refund the customer yourself" : ""}.</p>
-            <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setCancelling(false)}>Back</Button><Button size="sm" variant="gold" loading={cancel.isPending} disabled={reason.trim().length < 3} onClick={() => cancel.mutate()}>Cancel order</Button></div>
+            <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setCancelling(false)}>Back</Button><Button size="sm" variant="brand" loading={cancel.isPending} disabled={reason.trim().length < 3} onClick={() => cancel.mutate()}>Cancel order</Button></div>
           </div>
         )}
 
@@ -178,8 +178,8 @@ function OrderDialog({ order: o, onClose }: { order: Order; onClose: () => void 
           <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-4">
             <Button variant="outline" className="text-red-600" onClick={() => setCancelling(true)}>Cancel order</Button>
             <div className="flex gap-2">
-              {o.status === "CONFIRMED" && <Button variant="gold" loading={move.isPending} onClick={() => move.mutate("READY")}>{o.fulfilment === "DELIVERY" ? "Out for delivery" : "Ready to collect"}</Button>}
-              {o.status === "READY" && <Button variant="gold" disabled={unpaid} loading={move.isPending} onClick={() => move.mutate("COMPLETED")}>{o.fulfilment === "DELIVERY" ? "Mark delivered" : "Mark collected"}</Button>}
+              {o.status === "CONFIRMED" && <Button variant="brand" loading={move.isPending} onClick={() => move.mutate("READY")}>{o.fulfilment === "DELIVERY" ? "Out for delivery" : "Ready to collect"}</Button>}
+              {o.status === "READY" && <Button variant="brand" disabled={unpaid} loading={move.isPending} onClick={() => move.mutate("COMPLETED")}>{o.fulfilment === "DELIVERY" ? "Mark delivered" : "Mark collected"}</Button>}
             </div>
           </div>
         )}

@@ -19,17 +19,17 @@ export default function ServicesPage() {
 
   return (
     <div>
-      <PageHeader title="Services" subtitle="What clients can book, and for how much." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add service</Button>} />
+      <PageHeader title="Services" subtitle="What clients can book, and for how much." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add service</Button>} />
       {cats.length > 1 && (
         <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Service categories">
           {["", ...cats].map((c) => {
             const n = c ? all.filter((s) => (s.category ?? OTHER) === c).length : all.length;
-            return <button key={c || "all"} type="button" onClick={() => setTab(c)} aria-pressed={tab === c} className={`rounded-full border px-4 py-1.5 text-sm ${tab === c ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-gold-400"}`}>{c || "All"} <span className="opacity-60">{n}</span></button>;
+            return <button key={c || "all"} type="button" onClick={() => setTab(c)} aria-pressed={tab === c} className={`rounded-full border px-4 py-1.5 text-sm ${tab === c ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-brand-400"}`}>{c || "All"} <span className="opacity-60">{n}</span></button>;
           })}
         </div>
       )}
       {q.isLoading ? <Spinner /> : q.data?.length === 0 ? (
-        <Card><Empty icon={<Scissors className="size-6" />} title="No services yet" hint="Add your first service so clients can start booking." action={<Button variant="gold" onClick={() => setEditing("new")}>Add service</Button>} /></Card>
+        <Card><Empty icon={<Scissors className="size-6" />} title="No services yet" hint="Add your first service so clients can start booking." action={<Button variant="brand" onClick={() => setEditing("new")}>Add service</Button>} /></Card>
       ) : (
         <div className="space-y-8">
           {shown.map((g) => (
@@ -37,7 +37,7 @@ export default function ServicesPage() {
               {(cats.length > 1) && <h2 className="mb-3 font-display text-xl font-semibold text-ink">{g.name} <span className="text-sm font-normal text-stone-500">· {g.items.length}</span></h2>}
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {g.items.map((s) => (
-            <button key={s.id} onClick={() => setEditing(s)} className={`rounded-xl border border-line bg-white p-5 text-left shadow-sm transition hover:border-gold-400 ${s.isActive ? "" : "opacity-60"}`}>
+            <button key={s.id} onClick={() => setEditing(s)} className={`rounded-xl border border-line bg-white p-5 text-left shadow-sm transition hover:border-brand-400 ${s.isActive ? "" : "opacity-60"}`}>
               <div className="flex items-start justify-between gap-3">
                 <p className="font-medium text-ink">{s.name}</p>
                 <p className="text-right font-semibold tabular-nums">{s.salePrice != null && s.salePrice < s.price ? <><span className="mr-1.5 text-xs font-normal text-stone-400 line-through">{money(s.price)}</span><span className="text-red-600">{money(s.salePrice)}</span></> : money(s.price)}</p>
@@ -45,7 +45,7 @@ export default function ServicesPage() {
               {s.description && <p className="mt-1 line-clamp-2 text-sm text-stone-500">{s.description}</p>}
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-stone-500">
                 <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{fmtDuration(s.durationMin)}</span>
-                {s.category && <Badge tone="gold">{s.category}</Badge>}
+                {s.category && <Badge tone="brand">{s.category}</Badge>}
                 {s.salePrice != null && s.salePrice < s.price && <Badge tone="red">Offer</Badge>}
                 {s.requiresPatchTest && <Badge tone="amber">Patch test</Badge>}
                 {!s.isActive && <Badge>Hidden</Badge>}
@@ -102,7 +102,7 @@ function ServiceDialog({ service, onClose }: { service: Service | null; onClose:
   });
 
   return (
-    <Modal open onClose={onClose} title={service ? "Edit service" : "New service"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></>}>
+    <Modal open onClose={onClose} title={service ? "Edit service" : "New service"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }} className="space-y-4">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
         <Input label="Name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -143,7 +143,7 @@ function PhotoPicker({ value, onChange }: { value: string; onChange: (url: strin
       ) : (
         <div className="grid grid-cols-5 gap-2">
           {images.slice(0, 15).map((g) => (
-            <button type="button" key={g.id} onClick={() => onChange(value === g.url ? "" : g.url)} aria-pressed={value === g.url} aria-label="Use this photo" className={`aspect-square overflow-hidden rounded-lg border-2 ${value === g.url ? "border-gold-500" : "border-transparent"}`}>
+            <button type="button" key={g.id} onClick={() => onChange(value === g.url ? "" : g.url)} aria-pressed={value === g.url} aria-label="Use this photo" className={`aspect-square overflow-hidden rounded-lg border-2 ${value === g.url ? "border-brand-500" : "border-transparent"}`}>
               <img src={g.url} alt="" loading="lazy" className="size-full object-cover" />
             </button>
           ))}

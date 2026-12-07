@@ -11,8 +11,8 @@ type Kind = "LEAVE" | "OFF_DAY" | "EMERGENCY" | "SICK" | "HOLIDAY";
 interface Affected { id: string; startAt: string; clientName: string; clientPhone: string; service: string; staffName: string }
 interface TimeOff { id: string; staffId: string | null; kind: Kind; startAt: string; endAt: string; reason: string | null; staff: { name: string } | null; affectedBookings: Affected[] }
 
-const KINDS: Record<Kind, { label: string; tone: "gold" | "red" | "amber" | "gray" | "green"; hint: string }> = {
-  LEAVE: { label: "Leave", tone: "gold", hint: "Planned holiday or leave." },
+const KINDS: Record<Kind, { label: string; tone: "brand" | "red" | "amber" | "gray" | "green"; hint: string }> = {
+  LEAVE: { label: "Leave", tone: "brand", hint: "Planned holiday or leave." },
   OFF_DAY: { label: "Off day", tone: "gray", hint: "A regular day off." },
   EMERGENCY: { label: "Emergency", tone: "red", hint: "Unplanned. If it starts today, booking closes from this moment." },
   SICK: { label: "Sick", tone: "amber", hint: "Sick day." },
@@ -86,7 +86,7 @@ export default function TimeOffPage() {
           </div>
           {!f.partDay && <div className="sm:col-span-3"><Input label="To" type="date" min={f.from} value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} /></div>}
           <label className="flex items-center gap-2 text-sm text-stone-700 sm:col-span-6">
-            <input type="checkbox" checked={f.partDay} onChange={(e) => setF({ ...f, partDay: e.target.checked })} className="size-4 accent-gold-500" />
+            <input type="checkbox" checked={f.partDay} onChange={(e) => setF({ ...f, partDay: e.target.checked })} className="size-4 accent-brand-500" />
             Only part of the day (a few hours)
           </label>
           {f.partDay && (
@@ -96,7 +96,7 @@ export default function TimeOffPage() {
             </>
           )}
           <div className="sm:col-span-6"><Input label="Note (optional)" value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} /></div>
-          <div className="sm:col-span-6"><Button type="submit" variant="gold" loading={add.isPending}>Save time off</Button></div>
+          <div className="sm:col-span-6"><Button type="submit" variant="brand" loading={add.isPending}>Save time off</Button></div>
         </form>
         {add.isError && <div className="mt-3"><ErrorNote>{errorMessage(add.error)}</ErrorNote></div>}
       </Card>
@@ -146,7 +146,7 @@ function AffectedList({ rows }: { rows: Affected[] }) {
       {rows.map((b) => (
         <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/70 px-3 py-2">
           <span><strong>{b.clientName}</strong> · {b.service} · {fmtDateShort(toDateStr(b.startAt))} {fmtTime(b.startAt)} · {b.staffName}</span>
-          <a href={`tel:${b.clientPhone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1 text-gold-700 underline"><Phone className="size-3.5" />{b.clientPhone}</a>
+          <a href={`tel:${b.clientPhone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1 text-brand-700 underline"><Phone className="size-3.5" />{b.clientPhone}</a>
         </li>
       ))}
     </ul>

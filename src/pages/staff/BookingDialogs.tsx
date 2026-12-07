@@ -73,7 +73,7 @@ export function BookingDetails({ bookingId, canEdit, onClose }: { bookingId: str
 
           <div className="rounded-xl bg-cream p-4">
             <p className="font-medium text-ink">{b.client.name}</p>
-            <a href={telHref(b.client.phone)} className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-gold-700 hover:underline">
+            <a href={telHref(b.client.phone)} className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-brand-700 hover:underline">
               <Phone className="size-3.5" aria-hidden /> {b.client.phone}
             </a>
             {(b.allergies || b.client.allergies) && (
@@ -112,7 +112,7 @@ export function BookingDetails({ bookingId, canEdit, onClose }: { bookingId: str
 
           {canEdit && (
             <div className="flex flex-wrap gap-2 border-t border-line pt-4">
-              {live && <Button variant="gold" onClick={() => setMode("pay")}>{b.balance > 0 ? "Take payment" : "Complete"}</Button>}
+              {live && <Button variant="brand" onClick={() => setMode("pay")}>{b.balance > 0 ? "Take payment" : "Complete"}</Button>}
               {live && b.balance > 0 && <Button variant="outline" icon={<Smartphone className="size-4" />} onClick={() => setAsking(true)}>Ask to pay</Button>}
               {live && <Button variant="outline" onClick={() => setMode("move")}>Reschedule</Button>}
               {live && <Button variant="outline" loading={noShow.isPending} onClick={() => noShow.mutate()}>No-show</Button>}
@@ -216,7 +216,7 @@ function CheckoutForm({ booking, onBack, onDone }: { booking: Booking; onBack: (
       )}
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onBack}>Back</Button>
-        <Button type="submit" variant="gold" loading={pay.isPending} disabled={!amountOk || short}>{balance > 0 ? (part ? `Record ${money(amount)} part payment` : `Record ${money(balance)}`) : "Complete appointment"}</Button>
+        <Button type="submit" variant="brand" loading={pay.isPending} disabled={!amountOk || short}>{balance > 0 ? (part ? `Record ${money(amount)} part payment` : `Record ${money(balance)}`) : "Complete appointment"}</Button>
       </div>
       {asking && <RequestPaymentDialog booking={{ id: booking.id, clientName: booking.client.name, phone: booking.client.phone, balance: amount }} onClose={() => { setAsking(false); onDone(); }} />}
     </form>
@@ -262,7 +262,7 @@ function RescheduleForm({ booking, onBack, onDone }: { booking: Booking; onBack:
       {slots.isLoading ? <Spinner /> : slots.data?.length ? <SlotGrid slots={slots.data} selected={slot?.startAt} onSelect={setSlot} /> : <p className="py-4 text-center text-sm text-stone-500">{booking.staff.name} has no free times on this day.</p>}
       <div className="flex justify-end gap-2">
         <Button variant="outline" onClick={onBack}>Back</Button>
-        <Button variant="gold" disabled={!slot} loading={move.isPending} onClick={() => move.mutate()}>{slot ? `Move to ${fmtClock12(slot.startTime)}` : "Pick a time"}</Button>
+        <Button variant="brand" disabled={!slot} loading={move.isPending} onClick={() => move.mutate()}>{slot ? `Move to ${fmtClock12(slot.startTime)}` : "Pick a time"}</Button>
       </div>
     </div>
   );
@@ -333,7 +333,7 @@ export function NewBookingDialog({ initial, date: initialDate, onClose, onCreate
       footer={
         <>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button variant="gold" disabled={!slot || !clientReady} loading={create.isPending} onClick={() => create.mutate()}>
+          <Button variant="brand" disabled={!slot || !clientReady} loading={create.isPending} onClick={() => create.mutate()}>
             {service && slot ? `Book · ${money(todayPrice(service))}` : "Book"}
           </Button>
         </>
@@ -366,7 +366,7 @@ export function NewBookingDialog({ initial, date: initialDate, onClose, onCreate
         <div>
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm font-medium text-stone-700">Client</p>
-            <button type="button" className="text-sm text-gold-700 hover:underline" onClick={() => { setMode(mode === "existing" ? "new" : "existing"); setClient(null); }}>
+            <button type="button" className="text-sm text-brand-700 hover:underline" onClick={() => { setMode(mode === "existing" ? "new" : "existing"); setClient(null); }}>
               {mode === "existing" ? "New client instead" : "Find existing client"}
             </button>
           </div>
@@ -374,7 +374,7 @@ export function NewBookingDialog({ initial, date: initialDate, onClose, onCreate
             client ? (
               <div className="flex items-center justify-between rounded-lg border border-line bg-cream px-3 py-2 text-sm">
                 <span><strong>{client.name}</strong> · {client.phone}</span>
-                <button type="button" className="text-gold-700 hover:underline" onClick={() => setClient(null)}>Change</button>
+                <button type="button" className="text-brand-700 hover:underline" onClick={() => setClient(null)}>Change</button>
               </div>
             ) : (
               <div>

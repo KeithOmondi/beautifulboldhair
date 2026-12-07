@@ -28,13 +28,13 @@ export function BranchChooser({ branches }: { branches: PublicBranch[] }) {
       <ul className="mt-10 grid w-full max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {branches.map((b) => (
           <li key={b.slug}>
-            <button type="button" onClick={() => chooseBranch(b.slug)} className="group flex h-full w-full flex-col items-start rounded-2xl border border-white/15 bg-white/5 p-6 text-left transition hover:border-gold-400 hover:bg-white/10">
-              <span className="font-display text-3xl font-semibold text-gold-300">{branchLabel(b)}</span>
+            <button type="button" onClick={() => chooseBranch(b.slug)} className="group flex h-full w-full flex-col items-start rounded-2xl border border-white/15 bg-white/5 p-6 text-left transition hover:border-brand-400 hover:bg-white/10">
+              <span className="font-display text-3xl font-semibold text-brand-300">{branchLabel(b)}</span>
               {b.city && b.name !== b.city && <span className="mt-0.5 text-sm text-stone-400">{b.name}</span>}
               <span className="mt-4 space-y-1.5 text-sm text-stone-300">
-                {b.address && <span className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden />{b.address}</span>}
-                {b.phone && <span className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden />{b.phone}</span>}
-                {b.hours && <span className="flex gap-2"><Clock className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden /><span className="whitespace-pre-line">{b.hours}</span></span>}
+                {b.address && <span className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden />{b.address}</span>}
+                {b.phone && <span className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden />{b.phone}</span>}
+                {b.hours && <span className="flex gap-2"><Clock className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden /><span className="whitespace-pre-line">{b.hours}</span></span>}
               </span>
               <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-white">Visit this branch <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden /></span>
             </button>
@@ -55,17 +55,17 @@ export function BranchStep({ branches, onPick }: { branches: PublicBranch[]; onP
       <ul className="space-y-3">
         {branches.map((b) => (
           <li key={b.slug}>
-            <button type="button" onClick={() => onPick(b.slug)} className="group flex w-full items-start justify-between gap-4 rounded-xl border border-line bg-white p-4 text-left shadow-sm transition hover:border-gold-400 hover:shadow">
+            <button type="button" onClick={() => onPick(b.slug)} className="group flex w-full items-start justify-between gap-4 rounded-xl border border-line bg-white p-4 text-left shadow-sm transition hover:border-brand-400 hover:shadow">
               <span className="min-w-0">
                 <span className="block text-lg font-semibold text-ink">{branchLabel(b)}</span>
                 {b.city && b.name !== b.city && <span className="block text-sm text-stone-500">{b.name}</span>}
                 <span className="mt-2 block space-y-1 text-sm text-stone-600">
-                  {b.address && <span className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden />{b.address}</span>}
-                  {b.phone && <span className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden />{b.phone}</span>}
-                  {b.hours && <span className="flex gap-2"><Clock className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden /><span className="whitespace-pre-line">{b.hours}</span></span>}
+                  {b.address && <span className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden />{b.address}</span>}
+                  {b.phone && <span className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden />{b.phone}</span>}
+                  {b.hours && <span className="flex gap-2"><Clock className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden /><span className="whitespace-pre-line">{b.hours}</span></span>}
                 </span>
               </span>
-              <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold-700">Book here <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden /></span>
+              <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-700">Book here <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden /></span>
             </button>
             {b.address && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name} ${b.address}`)}`} target="_blank" rel="noreferrer" className="mt-1 ml-1 inline-block text-xs text-stone-500 underline">See on the map</a>}
           </li>

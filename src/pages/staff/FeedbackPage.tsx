@@ -81,7 +81,7 @@ function ComplaintCard({ c }: { c: Complaint }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="font-medium text-ink">{c.name} <span className="font-normal text-stone-500">· {CATEGORY[c.category] ?? c.category}</span></p>
-            <a href={telHref(c.phone)} className="inline-flex items-center gap-1.5 text-sm text-gold-700 hover:underline"><Phone className="size-3.5" aria-hidden />{c.phone}</a>
+            <a href={telHref(c.phone)} className="inline-flex items-center gap-1.5 text-sm text-brand-700 hover:underline"><Phone className="size-3.5" aria-hidden />{c.phone}</a>
           </div>
           <div className="text-right text-xs text-stone-500">
             <Badge tone={STATUS_TONE[c.status]}>{STATUS_LABEL[c.status]}</Badge>
@@ -97,7 +97,7 @@ function ComplaintCard({ c }: { c: Complaint }) {
           </Select>
           <div className="sm:col-span-3"><Textarea label="What was done (private note)" rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} /></div>
         </div>
-        {dirty && <div className="mt-3 flex justify-end"><Button variant="gold" size="sm" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></div>}
+        {dirty && <div className="mt-3 flex justify-end"><Button variant="brand" size="sm" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></div>}
       </Card>
     </li>
   );
@@ -139,7 +139,7 @@ function ReviewsTab() {
               <Card>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="flex gap-0.5" aria-label={`${r.rating} out of 5`}>{Array.from({ length: 5 }, (_, i) => <Star key={i} className={cx("size-4", i < r.rating ? "fill-gold-400 text-gold-400" : "text-stone-300")} aria-hidden />)}</p>
+                    <p className="flex gap-0.5" aria-label={`${r.rating} out of 5`}>{Array.from({ length: 5 }, (_, i) => <Star key={i} className={cx("size-4", i < r.rating ? "fill-brand-400 text-brand-400" : "text-stone-300")} aria-hidden />)}</p>
                     <p className="mt-1 text-sm font-medium">{r.client.name} {r.removedAt ? <Badge tone="red">Rejected</Badge> : r.verifiedAt ? <Badge tone="green">Verified by SMS code</Badge> : <Badge tone="gray">Not code-verified</Badge>}</p>
                     <p className="text-xs text-stone-500">{r.booking ? `${r.booking.service.name} with ${r.booking.staff.name} · ` : ""}{fmtDateTime(r.createdAt)}</p>
                   </div>
@@ -148,7 +148,7 @@ function ReviewsTab() {
                   ) : (
                   <div className="flex gap-2">
                   {isOwner && <Button size="sm" variant="outline" onClick={() => { const reason = window.prompt("Why are you rejecting this review? (kept in the audit log)"); if (reason && reason.trim().length >= 3) reject.mutate({ id: r.id, reason: reason.trim() }); }}>Reject</Button>}
-                  <Button size="sm" variant={r.isPublished ? "outline" : "gold"} disabled={!eligible} loading={toggle.isPending && toggle.variables?.id === r.id} onClick={() => toggle.mutate({ id: r.id, isPublished: !r.isPublished })}>
+                  <Button size="sm" variant={r.isPublished ? "outline" : "brand"} disabled={!eligible} loading={toggle.isPending && toggle.variables?.id === r.id} onClick={() => toggle.mutate({ id: r.id, isPublished: !r.isPublished })}>
                     {r.isPublished ? "Hide from website" : "Show on website"}
                   </Button>
                   </div>

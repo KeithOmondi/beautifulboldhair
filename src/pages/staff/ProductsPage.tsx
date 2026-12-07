@@ -38,7 +38,7 @@ export default function ProductsPage() {
 
   return (
     <div>
-      <PageHeader title="Products & stock" subtitle="Your wigs, hair and tools. Publish them to sell on your website." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add product</Button>} />
+      <PageHeader title="Products & stock" subtitle="Your wigs, hair and tools. Publish them to sell on your website." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add product</Button>} />
 
       {filter !== "archived" && (
         <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -56,7 +56,7 @@ export default function ProductsPage() {
       </div>
 
       {q.isLoading ? <Spinner /> : shown.length === 0 ? (
-        <Card><Empty icon={<PackagePlus className="size-6" />} title={all.length === 0 ? "No products yet" : "Nothing matches"} hint={all.length === 0 ? "Add your first wig or hair product, then publish it to your online shop." : "Try another filter or search."} action={all.length === 0 ? <Button variant="gold" onClick={() => setEditing("new")}>Add product</Button> : undefined} /></Card>
+        <Card><Empty icon={<PackagePlus className="size-6" />} title={all.length === 0 ? "No products yet" : "Nothing matches"} hint={all.length === 0 ? "Add your first wig or hair product, then publish it to your online shop." : "Try another filter or search."} action={all.length === 0 ? <Button variant="brand" onClick={() => setEditing("new")}>Add product</Button> : undefined} /></Card>
       ) : (
         <Card padded={false}>
           <ul className="divide-y divide-line">
@@ -66,9 +66,9 @@ export default function ProductsPage() {
                 <button type="button" onClick={() => setEditing(i)} className="min-w-0 flex-1 text-left">
                   <span className="block truncate text-sm font-medium text-ink">{i.name}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
-                    {i.category && <Badge tone="gold">{i.category}</Badge>}
+                    {i.category && <Badge tone="brand">{i.category}</Badge>}
                     {i.isPublished ? <Badge tone="green">On website</Badge> : <Badge>Not on website</Badge>}
-                    {i.isFeatured && <span className="inline-flex items-center gap-0.5"><Star className="size-3 fill-gold-400 text-gold-400" aria-hidden />Featured</span>}
+                    {i.isFeatured && <span className="inline-flex items-center gap-0.5"><Star className="size-3 fill-brand-400 text-brand-400" aria-hidden />Featured</span>}
                     {i.compareAtPrice != null && <Badge tone="red">Offer</Badge>}
                   </span>
                 </button>
@@ -168,7 +168,7 @@ function ProductDialog({ item, categories, onClose }: { item: Item | null; categ
       {item && !item.isArchived && <Button variant="outline" className="mr-auto text-red-600" loading={remove.isPending} onClick={() => { if (confirm("Remove this product? If it has past orders it is archived instead of deleted.")) remove.mutate(); }}>Remove</Button>}
       {item?.isArchived && <Button variant="outline" className="mr-auto" loading={restore.isPending} onClick={() => restore.mutate()}>Restore</Button>}
       <Button variant="outline" onClick={onClose}>Cancel</Button>
-      <Button variant="gold" loading={save.isPending} disabled={offerBad || uploading > 0} onClick={() => save.mutate()}>Save</Button>
+      <Button variant="brand" loading={save.isPending} disabled={offerBad || uploading > 0} onClick={() => save.mutate()}>Save</Button>
     </>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (!offerBad) save.mutate(); }} className="space-y-4">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
@@ -191,7 +191,7 @@ function ProductDialog({ item, categories, onClose }: { item: Item | null; categ
               </span>
             ))}
             {f.images.length < 6 && (
-              <label className="flex size-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-line text-xs text-stone-500 hover:border-gold-400">
+              <label className="flex size-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-line text-xs text-stone-500 hover:border-brand-400">
                 {uploading > 0 ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <ImagePlus className="size-5" aria-hidden />}
                 {uploading > 0 ? "Uploading" : "Add"}
                 <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
@@ -240,7 +240,7 @@ function StockDialog({ item, onClose }: { item: Item; onClose: () => void }) {
   });
 
   return (
-    <Modal open onClose={onClose} title={`Stock: ${item.name}`} footer={<><Button variant="outline" onClick={onClose}>Close</Button><Button variant="gold" disabled={amount < 1} loading={save.isPending} onClick={() => save.mutate()}>{mode === "add" ? `Add ${amount || ""}` : `Remove ${amount || ""}`}</Button></>}>
+    <Modal open onClose={onClose} title={`Stock: ${item.name}`} footer={<><Button variant="outline" onClick={onClose}>Close</Button><Button variant="brand" disabled={amount < 1} loading={save.isPending} onClick={() => save.mutate()}>{mode === "add" ? `Add ${amount || ""}` : `Remove ${amount || ""}`}</Button></>}>
       <div className="space-y-4">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
         <p className="text-sm text-stone-600">Currently <strong className="text-ink">{item.quantity}</strong> in stock.</p>

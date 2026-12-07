@@ -1,6 +1,6 @@
 /** Small, dependency-free charts. One series each, labelled axes, values readable by screen readers. */
 
-export function Bars({ data, label, color = "#d9a93c", height = 170 }: { data: Array<{ label: string; value: number }>; label: string; color?: string; height?: number }) {
+export function Bars({ data, label, color = "#e2815c", height = 170 }: { data: Array<{ label: string; value: number }>; label: string; color?: string; height?: number }) {
   const W = 640;
   const pad = { l: 34, r: 6, t: 8, b: 26 };
   const max = Math.max(4, ...data.map((d) => d.value));
@@ -13,7 +13,7 @@ export function Bars({ data, label, color = "#d9a93c", height = 170 }: { data: A
     <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={`${label}: ${data.map((d) => `${d.label} ${d.value}`).join(", ")}`} className="w-full">
       {[0, top / 2, top].map((t) => (
         <g key={t}>
-          <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#e9e1d0" strokeDasharray={t === 0 ? undefined : "3 3"} />
+          <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#ecdfd5" strokeDasharray={t === 0 ? undefined : "3 3"} />
           <text x={pad.l - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#78716c">{Math.round(t)}</text>
         </g>
       ))}
@@ -46,7 +46,7 @@ export function Funnel({ steps }: { steps: Array<{ label: string; count: number 
               <span className="text-stone-700">{s.label}</span>
               <span className="tabular-nums"><strong>{s.count}</strong>{kept !== null && <span className="ml-2 text-xs text-stone-500">{kept}% continued</span>}</span>
             </div>
-            <div className="mt-1 h-2.5 rounded-full bg-stone-100"><div className="h-full rounded-full bg-gold-400" style={{ width: `${Math.max(2, (s.count / first) * 100)}%` }} /></div>
+            <div className="mt-1 h-2.5 rounded-full bg-stone-100"><div className="h-full rounded-full bg-brand-400" style={{ width: `${Math.max(2, (s.count / first) * 100)}%` }} /></div>
           </li>
         );
       })}

@@ -21,7 +21,7 @@ export default function BranchesPage() {
 
   return (
     <div className="max-w-5xl">
-      <PageHeader title="Branches" subtitle="One salon, several locations. Each branch has its own team, services, products, customers, opening hours and money." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add branch</Button>} />
+      <PageHeader title="Branches" subtitle="One salon, several locations. Each branch has its own team, services, products, customers, opening hours and money." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add branch</Button>} />
 
       {overview.data && overview.data.rows.length > 1 && (
         <section className="mb-6" aria-label="All branches today">
@@ -67,7 +67,7 @@ export default function BranchesPage() {
                     <span className="block truncate font-medium text-ink">{b.city ?? b.name}{b.city && b.name !== b.city && <span className="font-normal text-stone-500"> · {b.name}</span>}</span>
                     <span className="block truncate text-xs text-stone-500">{link.replace(/^https?:\/\//, "")}</span>
                   </span>
-                  {b.id === q.data?.homeBranchId && <Badge tone="gold">Your branch</Badge>}
+                  {b.id === q.data?.homeBranchId && <Badge tone="brand">Your branch</Badge>}
                   {!b.isActive && <Badge>Switched off</Badge>}
                   <button type="button" aria-label="Copy this branch's website link" title="Copy link" onClick={() => { void navigator.clipboard.writeText(link); toast.success("Link copied"); }} className="rounded-lg p-2 text-stone-400 hover:bg-stone-100"><Copy className="size-4" /></button>
                   <a href={link} target="_blank" rel="noreferrer" aria-label="Open this branch's website" title="Open" className="rounded-lg p-2 text-stone-400 hover:bg-stone-100"><ExternalLink className="size-4" /></a>
@@ -106,7 +106,7 @@ function BranchDialog({ branch, isHome, onClose }: { branch: BranchRow | null; i
   });
 
   return (
-    <Modal open onClose={onClose} title={branch ? "Edit branch" : "New branch"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></>}>
+    <Modal open onClose={onClose} title={branch ? "Edit branch" : "New branch"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={save.isPending} onClick={() => save.mutate()}>Save</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }} className="space-y-4">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
         <Input label="Town or area" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} placeholder="e.g. Kisumu" hint="Shown big on the branch picker." />
@@ -132,7 +132,7 @@ function CopyDialog({ target, others, onClose }: { target: BranchRow; others: Br
     },
   });
   return (
-    <Modal open onClose={onClose} title={`Copy a menu into ${target.city ?? target.name}`} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={run.isPending} disabled={!from} onClick={() => run.mutate()}>Copy</Button></>}>
+    <Modal open onClose={onClose} title={`Copy a menu into ${target.city ?? target.name}`} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={run.isPending} disabled={!from} onClick={() => run.mutate()}>Copy</Button></>}>
       <div className="space-y-4">
         {run.isError && <ErrorNote>{errorMessage(run.error)}</ErrorNote>}
         <p className="text-sm text-stone-600">Saves retyping: brings another branch's services (names, prices, durations) into this one. You can change prices afterwards. Anything already here is left alone.</p>

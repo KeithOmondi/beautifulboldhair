@@ -89,7 +89,7 @@ export default function ReviewPage() {
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check className="size-7" aria-hidden /></div>
           <h1 className="text-2xl font-semibold text-ink">Thank you!</h1>
           <p className="mt-2 text-sm text-stone-600">{rating > 0 && rating <= 2 ? "We're sorry your visit wasn't great. A member of our team will reach out to put things right." : "Your feedback helps us look after every client better."}</p>
-          <Link to="/" className="mt-6 inline-block text-sm text-gold-700 underline">Back to home</Link>
+          <Link to="/" className="mt-6 inline-block text-sm text-brand-700 underline">Back to home</Link>
         </Card>
       </PublicShell>
     );
@@ -107,16 +107,16 @@ export default function ReviewPage() {
     return (
       <PublicShell>
         <Card>
-          <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-gold-50 text-gold-600"><ShieldCheck className="size-6" aria-hidden /></div>
+          <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"><ShieldCheck className="size-6" aria-hidden /></div>
           <h1 className="text-2xl font-semibold text-ink">Confirm it's you</h1>
           <p className="mt-2 text-sm text-stone-600">So that every review comes from a real client, we'll text a 6-digit code to the number you booked with ({d.maskedPhone}). Only the person holding that phone can leave this review.</p>
           {error && <div className="mt-4"><ErrorNote>{error}</ErrorNote></div>}
           {!sentTo ? (
-            <Button className="mt-5 w-full" size="lg" variant="gold" loading={busy} onClick={() => void sendCode()}>Text me the code</Button>
+            <Button className="mt-5 w-full" size="lg" variant="brand" loading={busy} onClick={() => void sendCode()}>Text me the code</Button>
           ) : (
             <form onSubmit={verify} className="mt-5 space-y-4">
               <Input label={`Code sent to ${sentTo}`} inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="\d{6}" required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
-              <Button type="submit" className="w-full" size="lg" variant="gold" disabled={code.length !== 6} loading={busy}>Confirm</Button>
+              <Button type="submit" className="w-full" size="lg" variant="brand" disabled={code.length !== 6} loading={busy}>Confirm</Button>
               <button type="button" onClick={() => void sendCode()} className="block w-full text-center text-sm text-stone-500 underline">Send a new code</button>
             </form>
           )}
@@ -136,14 +136,14 @@ export default function ReviewPage() {
           <div className="flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((n) => (
               <button type="button" key={n} onClick={() => setRating(n)} aria-label={`${n} star${n > 1 ? "s" : ""}`} aria-pressed={rating === n} className="rounded p-1">
-                <Star className={cx("size-9 transition", n <= rating ? "fill-gold-400 text-gold-400" : "text-stone-300")} />
+                <Star className={cx("size-9 transition", n <= rating ? "fill-brand-400 text-brand-400" : "text-stone-300")} />
               </button>
             ))}
             <span className="ml-2 text-sm text-stone-600">{WORDS[rating]}</span>
           </div>
         </fieldset>
         <Textarea label="Tell us more (optional)" maxLength={600} value={comment} onChange={(e) => setComment(e.target.value)} />
-        <Button type="submit" size="lg" variant="gold" className="w-full" disabled={rating === 0} loading={busy}>Send review</Button>
+        <Button type="submit" size="lg" variant="brand" className="w-full" disabled={rating === 0} loading={busy}>Send review</Button>
       </form>
     </PublicShell>
   );

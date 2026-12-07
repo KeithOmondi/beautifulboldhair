@@ -28,12 +28,12 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
     nav(term.trim() ? `/shop?q=${encodeURIComponent(term.trim())}` : "/shop");
     setOpen(false);
   };
-  const link = ({ isActive }: { isActive: boolean }) => cx("rounded-lg px-3 py-2 text-sm font-medium", isActive ? "text-gold-700" : "text-stone-700 hover:text-ink");
+  const link = ({ isActive }: { isActive: boolean }) => cx("rounded-lg px-3 py-2 text-sm font-medium", isActive ? "text-brand-700" : "text-stone-700 hover:text-ink");
 
   return (
     <div className="flex min-h-dvh flex-col bg-cream">
       {chrome.data?.announcement && (
-        <div className="bg-gold-400 px-4 py-2 text-center text-sm font-medium text-ink"><Sparkles className="mr-1.5 inline size-4 align-text-bottom" aria-hidden />{chrome.data.announcement}</div>
+        <div className="bg-brand-400 px-4 py-2 text-center text-sm font-medium text-ink"><Sparkles className="mr-1.5 inline size-4 align-text-bottom" aria-hidden />{chrome.data.announcement}</div>
       )}
       <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
@@ -51,7 +51,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
           {chrome.data && <BranchSwitch current={chrome.data.branch} branches={chrome.data.branches} dark={false} />}
           <Link to="/bag" aria-label={`Your bag, ${count} item${count === 1 ? "" : "s"}`} className="relative ml-auto rounded-lg p-2 hover:bg-stone-100 sm:ml-0">
             <ShoppingBag className="size-6" aria-hidden />
-            {count > 0 && <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-ink">{count}</span>}
+            {count > 0 && <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-xs font-bold text-ink">{count}</span>}
           </Link>
         </div>
         {open && (
@@ -82,7 +82,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
             const I = Icon as typeof Truck;
             return (
               <li key={title as string} className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold-300 text-gold-700"><I className="size-5" aria-hidden /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-brand-300 text-brand-700"><I className="size-5" aria-hidden /></span>
                 <span><span className="block font-semibold text-ink">{title as string}</span><span className="text-stone-500">{text as string}</span></span>
               </li>
             );
@@ -93,10 +93,10 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
       <footer className="bg-ink px-4 py-10 text-sm text-stone-300">
         <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="flex items-center gap-3 font-display text-lg font-semibold text-gold-300"><BrandMark className="size-12" />{salon?.name}</p>
-            {salon?.address && <p className="mt-3 flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden />{salon.address}</p>}
-            {salon?.phone && <p className="mt-2 flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden /><a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="hover:text-white">{salon.phone}</a></p>}
-            {salon?.whatsapp && <p className="mt-2 flex gap-2"><MessageCircle className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden /><a href={`https://wa.me/${digits(salon.whatsapp).replace(/^0/, "254")}`} target="_blank" rel="noreferrer" className="hover:text-white">Chat on WhatsApp</a></p>}
+            <p className="flex items-center gap-3 font-display text-lg font-semibold text-brand-300"><BrandMark className="size-12" />{salon?.name}</p>
+            {salon?.address && <p className="mt-3 flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden />{salon.address}</p>}
+            {salon?.phone && <p className="mt-2 flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden /><a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="hover:text-white">{salon.phone}</a></p>}
+            {salon?.whatsapp && <p className="mt-2 flex gap-2"><MessageCircle className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden /><a href={`https://wa.me/${digits(salon.whatsapp).replace(/^0/, "254")}`} target="_blank" rel="noreferrer" className="hover:text-white">Chat on WhatsApp</a></p>}
           </div>
           <div>
             <p className="font-semibold text-white">Shop</p>

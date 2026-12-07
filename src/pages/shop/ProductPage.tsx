@@ -49,7 +49,7 @@ export default function ProductPage() {
             {p.images.length > 1 && (
               <div className="mt-3 grid grid-cols-5 gap-2">
                 {p.images.map((u, i) => (
-                  <button key={u} type="button" onClick={() => setPic(i)} aria-label={`Photo ${i + 1}`} aria-pressed={i === pic} className={`aspect-square overflow-hidden rounded-lg border-2 ${i === pic ? "border-gold-500" : "border-transparent"}`}><img src={img(u, 200)} alt="" loading="lazy" className="size-full object-cover" /></button>
+                  <button key={u} type="button" onClick={() => setPic(i)} aria-label={`Photo ${i + 1}`} aria-pressed={i === pic} className={`aspect-square overflow-hidden rounded-lg border-2 ${i === pic ? "border-brand-500" : "border-transparent"}`}><img src={img(u, 200)} alt="" loading="lazy" className="size-full object-cover" /></button>
                 ))}
               </div>
             )}
@@ -74,11 +74,11 @@ export default function ProductPage() {
                 <button type="button" onClick={() => { bag.add(p.id, qty); toast.success("Added to your bag"); }} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-ink font-medium text-ink hover:bg-stone-50"><ShoppingBag className="size-5" aria-hidden />Add to bag</button>
               </div>
             )}
-            {p.inStock && <button type="button" onClick={() => { bag.add(p.id, qty); nav("/bag"); }} className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-lg bg-gold-400 font-semibold text-ink hover:bg-gold-300">Buy now</button>}
+            {p.inStock && <button type="button" onClick={() => { bag.add(p.id, qty); nav("/bag"); }} className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-400 font-semibold text-ink hover:bg-brand-300">Buy now</button>}
 
             <div className="mt-6 flex gap-3 rounded-xl border border-line bg-white p-4 text-sm">
-              <CalendarCheck className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden />
-              <p className="text-stone-600">Want it fitted? <Link to="/book" className="font-medium text-gold-700 underline">Book an install or styling appointment</Link> and our team will take care of it.</p>
+              <CalendarCheck className="mt-0.5 size-5 shrink-0 text-brand-700" aria-hidden />
+              <p className="text-stone-600">Want it fitted? <Link to="/book" className="font-medium text-brand-700 underline">Book an install or styling appointment</Link> and our team will take care of it.</p>
             </div>
           </div>
         </div>

@@ -10,7 +10,7 @@ export default function PublicShell({ children, salonName, wide = false }: { chi
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="bg-ink px-4 py-6 text-center">
-        <Link to="/" className="inline-flex flex-col items-center gap-2 font-display text-2xl font-semibold text-gold-300 sm:text-3xl">
+        <Link to="/" className="inline-flex flex-col items-center gap-2 font-display text-2xl font-semibold text-brand-300 sm:text-3xl">
           <BrandMark className="size-14" />
           {salonName ?? info?.name ?? " "}
         </Link>

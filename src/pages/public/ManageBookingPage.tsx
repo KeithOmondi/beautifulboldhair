@@ -86,7 +86,7 @@ export default function ManageBookingPage() {
       {active && b.isUpcoming && (
         <div className="mt-5 space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button variant="gold" className="flex-1" disabled={!b.canReschedule} onClick={() => setMoveOpen(true)}>Change time</Button>
+            <Button variant="brand" className="flex-1" disabled={!b.canReschedule} onClick={() => setMoveOpen(true)}>Change time</Button>
             <Button variant="outline" className="flex-1" icon={<CalendarPlus className="size-4" />} onClick={() => downloadIcs({ title: `${b.serviceName} at ${b.salon.name}`, startAt: b.startAt, endAt: b.endAt, location: b.salon.address })}>
               Add to calendar
             </Button>
@@ -102,7 +102,7 @@ export default function ManageBookingPage() {
 
       {b.status === "CANCELLED" && (
         <p className="mt-5 text-center text-sm text-stone-500">
-          This appointment was cancelled. <a href="/" className="text-gold-700 underline">Book a new time</a>
+          This appointment was cancelled. <a href="/" className="text-brand-700 underline">Book a new time</a>
         </p>
       )}
 
@@ -153,7 +153,7 @@ function RescheduleModal({ open, onClose, booking, token, onDone }: { open: bool
       open={open}
       onClose={onClose}
       title="Choose a new time"
-      footer={<Button variant="gold" disabled={!slot} loading={move.isPending} onClick={() => move.mutate()}>{slot ? `Move to ${fmtDateShort(date)}, ${fmtClock12(slot.startTime)}` : "Select a time"}</Button>}
+      footer={<Button variant="brand" disabled={!slot} loading={move.isPending} onClick={() => move.mutate()}>{slot ? `Move to ${fmtDateShort(date)}, ${fmtClock12(slot.startTime)}` : "Select a time"}</Button>}
     >
       {move.isError && <div className="mb-3"><ErrorNote>{errorMessage(move.error)}</ErrorNote></div>}
       <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-2">

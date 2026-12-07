@@ -14,7 +14,7 @@ function useContact() {
   return { name: data?.name ?? "the salon", phone: data?.phone, window: data?.cancelWindowHours ?? 24 };
 }
 
-const A = ({ to, children }: { to: string; children: ReactNode }) => <Link to={to} className="font-medium text-gold-700 underline underline-offset-2 hover:text-gold-800">{children}</Link>;
+const A = ({ to, children }: { to: string; children: ReactNode }) => <Link to={to} className="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">{children}</Link>;
 
 /** A readable document page: title band, a contents list you can click, and numbered sections. */
 function Doc({ title, intro, sections, other }: { title: string; intro: ReactNode; sections: Section[]; other: { to: string; label: string } }) {
@@ -22,7 +22,7 @@ function Doc({ title, intro, sections, other }: { title: string; intro: ReactNod
   return (
     <ShopLayout>
       <div className="bg-ink px-4 py-12 text-center sm:py-16">
-        <p className="text-xs font-medium tracking-[0.25em] text-gold-300 uppercase">Legal</p>
+        <p className="text-xs font-medium tracking-[0.25em] text-brand-300 uppercase">Legal</p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">{title}</h1>
         <p className="mt-3 text-sm text-stone-400">Last updated {UPDATED}</p>
       </div>
@@ -41,7 +41,7 @@ function Doc({ title, intro, sections, other }: { title: string; intro: ReactNod
           <nav aria-label="On this page" className="hidden lg:block">
             <p className="mb-3 text-xs font-semibold tracking-wider text-stone-500 uppercase">On this page</p>
             <ol className="space-y-1 border-l border-line text-sm">
-              {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-stone-600 hover:border-gold-500 hover:text-ink"><span className="mr-2 text-stone-400 tabular-nums">{i + 1}.</span>{s.title}</a></li>)}
+              {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-stone-600 hover:border-brand-500 hover:text-ink"><span className="mr-2 text-stone-400 tabular-nums">{i + 1}.</span>{s.title}</a></li>)}
             </ol>
           </nav>
         </aside>
@@ -52,10 +52,10 @@ function Doc({ title, intro, sections, other }: { title: string; intro: ReactNod
             {sections.map((s, i) => (
               <section key={s.id} id={s.id} className="scroll-mt-24 py-7 first:pt-0 last:pb-0">
                 <h2 className="flex items-center gap-3 font-display text-xl font-semibold text-ink sm:text-2xl">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-50 font-sans text-sm font-semibold text-gold-700 ring-1 ring-gold-200">{i + 1}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 font-sans text-sm font-semibold text-brand-700 ring-1 ring-brand-200">{i + 1}</span>
                   {s.title}
                 </h2>
-                <div className="mt-3 space-y-3 leading-7 text-stone-700 sm:pl-11 [&_li]:marker:text-gold-500 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">{s.body}</div>
+                <div className="mt-3 space-y-3 leading-7 text-stone-700 sm:pl-11 [&_li]:marker:text-brand-500 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">{s.body}</div>
               </section>
             ))}
           </div>

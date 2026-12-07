@@ -146,7 +146,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
         </Card>
       )}
 
-      <div className="flex justify-end"><Button type="submit" variant="gold" size="lg" loading={save.isPending}>Save settings</Button></div>
+      <div className="flex justify-end"><Button type="submit" variant="brand" size="lg" loading={save.isPending}>Save settings</Button></div>
     </form>
   );
 }
@@ -201,7 +201,7 @@ function OpeningHoursCard({ initial }: { initial: Settings["openingHours"] }) {
 
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Quick choices">
         {PRESETS.map((p) => (
-          <button key={p.label} type="button" onClick={() => apply(p.days)} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm hover:border-gold-400">{p.label}</button>
+          <button key={p.label} type="button" onClick={() => apply(p.days)} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm hover:border-brand-400">{p.label}</button>
         ))}
       </div>
 
@@ -211,7 +211,7 @@ function OpeningHoursCard({ initial }: { initial: Settings["openingHours"] }) {
           return (
             <li key={d.n} className="flex flex-wrap items-center gap-3 px-3 py-2.5">
               <label className="flex w-36 items-center gap-2 text-sm font-medium">
-                <input type="checkbox" className="size-4 accent-gold-500" checked={Boolean(h)} onChange={(e) => setDay(d.n, e.target.checked ? (firstOpen ? { ...firstOpen } : { start: "09:00", end: "18:00" }) : null)} />
+                <input type="checkbox" className="size-4 accent-brand-500" checked={Boolean(h)} onChange={(e) => setDay(d.n, e.target.checked ? (firstOpen ? { ...firstOpen } : { start: "09:00", end: "18:00" }) : null)} />
                 {d.label}
               </label>
               {h ? (
@@ -230,10 +230,10 @@ function OpeningHoursCard({ initial }: { initial: Settings["openingHours"] }) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-3 text-sm">
-          <button type="button" onClick={copyToOpen} disabled={!firstOpen} className="text-gold-700 underline disabled:opacity-40">Use the first open day's hours for all open days</button>
+          <button type="button" onClick={copyToOpen} disabled={!firstOpen} className="text-brand-700 underline disabled:opacity-40">Use the first open day's hours for all open days</button>
           {initial && <button type="button" onClick={() => { setUnset(true); save.mutate(true); }} className="text-stone-500 underline">Remove limits</button>}
         </div>
-        <Button variant="gold" disabled={bad || !anyOpen} loading={save.isPending} onClick={() => { setUnset(false); save.mutate(false); }}>Save opening hours</Button>
+        <Button variant="brand" disabled={bad || !anyOpen} loading={save.isPending} onClick={() => { setUnset(false); save.mutate(false); }}>Save opening hours</Button>
       </div>
       {unset && <p className="mt-2 text-xs text-stone-500">No salon-wide hours are set, so each stylist's own schedule decides when they can be booked.</p>}
     </Card>

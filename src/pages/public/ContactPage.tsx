@@ -48,7 +48,7 @@ export default function ContactPage() {
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check className="size-7" aria-hidden /></div>
           <h1 className="text-2xl font-semibold text-ink">Thank you, we've got it</h1>
           <p className="mt-2 text-sm text-stone-600">Someone from our team will contact you soon. Your reference is <strong>{reference}</strong>.</p>
-          <Link to="/" className="mt-6 inline-block text-sm text-gold-700 underline">Back to home</Link>
+          <Link to="/" className="mt-6 inline-block text-sm text-brand-700 underline">Back to home</Link>
         </Card>
       </PublicShell>
     );
@@ -57,7 +57,7 @@ export default function ContactPage() {
   return (
     <PublicShell>
       <h1 className="mb-1 text-2xl font-semibold text-ink">Contact us</h1>
-      <p className="mb-6 text-sm text-stone-600">Something not right, or a question? Tell us and we'll make it right. {info?.phone ? <>You can also call <a className="text-gold-700 underline" href={`tel:${info.phone.replace(/\s/g, "")}`}>{info.phone}</a>.</> : null}</p>
+      <p className="mb-6 text-sm text-stone-600">Something not right, or a question? Tell us and we'll make it right. {info?.phone ? <>You can also call <a className="text-brand-700 underline" href={`tel:${info.phone.replace(/\s/g, "")}`}>{info.phone}</a>.</> : null}</p>
 
       <form onSubmit={submit} className="space-y-4">
         {error && <ErrorNote>{error}</ErrorNote>}
@@ -67,7 +67,7 @@ export default function ContactPage() {
           {CATEGORIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </Select>
         <Textarea label="What happened?" required rows={5} minLength={10} maxLength={1000} hint="Please include the date of your visit if you can." value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
-        <Button type="submit" size="lg" variant="gold" className="w-full" loading={busy}>Send message</Button>
+        <Button type="submit" size="lg" variant="brand" className="w-full" loading={busy}>Send message</Button>
         <p className="text-center text-xs text-stone-500">We only use your details to respond to you. See our <Link to="/privacy" className="underline">privacy policy</Link>.</p>
       </form>
     </PublicShell>

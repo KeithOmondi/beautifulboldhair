@@ -2,22 +2,22 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  --color-ink: #17130d;
-  --color-cream: #faf7f1;
-  --color-line: #e9e1d0;
+  --color-ink: #1f1512;
+  --color-cream: #fbf6f1;
+  --color-line: #ecdfd5;
 
-  --color-gold-50: #fcf8ec;
-  --color-gold-100: #f6ecc9;
-  --color-gold-200: #ecd68f;
-  --color-gold-300: #e2c066;
-  --color-gold-400: #d9a93c;
-  --color-gold-500: #c4922a;
-  --color-gold-600: #a9761c;
-  --color-gold-700: #865b17;
-  --color-gold-800: #6a4818;
-  --color-gold-900: #573b17;
+  --color-brand-50: #fdf5f1;
+  --color-brand-100: #fbe6dc;
+  --color-brand-200: #f6c9b6;
+  --color-brand-300: #eea98b;
+  --color-brand-400: #e2815c;
+  --color-brand-500: #cf6540;
+  --color-brand-600: #b34f2f;
+  --color-brand-700: #913f27;
+  --color-brand-800: #743625;
+  --color-brand-900: #5f3022;
 }
 
 @layer base {
@@ -38,7 +38,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-gold-500;
+    @apply outline-2 outline-offset-2 outline-brand-500;
   }
   /* 16px inputs stop iOS zooming the page on focus */
   input,

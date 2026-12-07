@@ -77,10 +77,10 @@ export default function HeroPage() {
 
   return (
     <div className="max-w-4xl">
-      <PageHeader title="Home page banners" subtitle="The big sliding area at the top of this branch's website. Change it whenever you have an offer, a new arrival or news." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setEditing("new")} disabled={slides.length >= 8}>Add banner</Button>} />
+      <PageHeader title="Home page banners" subtitle="The big sliding area at the top of this branch's website. Change it whenever you have an offer, a new arrival or news." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setEditing("new")} disabled={slides.length >= 8}>Add banner</Button>} />
 
       {q.isLoading ? <Spinner /> : slides.length === 0 ? (
-        <Card><Empty icon={<Megaphone className="size-6" />} title="No banners yet" hint="Until you add one, your home page shows the standard welcome with your headline. Add a banner to show a designed image or a photo with your own words." action={<Button variant="gold" onClick={() => setEditing("new")}>Add your first banner</Button>} /></Card>
+        <Card><Empty icon={<Megaphone className="size-6" />} title="No banners yet" hint="Until you add one, your home page shows the standard welcome with your headline. Add a banner to show a designed image or a photo with your own words." action={<Button variant="brand" onClick={() => setEditing("new")}>Add your first banner</Button>} /></Card>
       ) : (
         <ul className="space-y-3">
           {slides.map((s, i) => {
@@ -174,7 +174,7 @@ function Uploader({ label, hint, value, onChange }: { label: string; hint: strin
           <button type="button" aria-label="Remove picture" onClick={() => onChange("")} className="absolute -top-1.5 -right-1.5 rounded-full bg-white p-0.5 shadow ring-1 ring-line"><X className="size-3.5" /></button>
         </div>
       ) : (
-        <label className="flex h-24 w-48 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-line text-xs text-stone-500 hover:border-gold-400">
+        <label className="flex h-24 w-48 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-line text-xs text-stone-500 hover:border-brand-400">
           {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <ImagePlus className="size-5" aria-hidden />}
           {busy ? "Uploading…" : "Choose a picture"}
           <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
@@ -198,7 +198,7 @@ function HeroDialog({ slide, onDone, onClose }: { slide: Slide | null; onDone: (
   const ready = Boolean(f.imageUrl) && (designed || f.headline.trim().length > 0) && (!f.buttonLabel.trim() || Boolean(f.linkTo));
 
   return (
-    <Modal open onClose={onClose} wide title={slide ? "Edit banner" : "New banner"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={save.isPending} disabled={!ready} onClick={() => save.mutate()}>Save banner</Button></>}>
+    <Modal open onClose={onClose} wide title={slide ? "Edit banner" : "New banner"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={save.isPending} disabled={!ready} onClick={() => save.mutate()}>Save banner</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (ready) save.mutate(); }} className="space-y-5">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
 
@@ -209,9 +209,9 @@ function HeroDialog({ slide, onDone, onClose }: { slide: Slide | null; onDone: (
               ["PHOTO_TEXT", Type, "Photo with my words", "Upload a photo. We put your headline, text and button on top, so you can change the words any time."],
               ["DESIGNED", Palette, "Finished design", "Upload a banner you designed (for example in Canva) that already has its writing. We show it exactly as it is."],
             ] as const).map(([k, Icon, title, text]) => (
-              <label key={k} className={cx("flex cursor-pointer gap-3 rounded-xl border p-4 text-sm", f.kind === k ? "border-gold-500 bg-gold-50" : "border-line bg-white")}>
-                <input type="radio" name="kind" className="mt-1 accent-gold-500" checked={f.kind === k} onChange={() => set("kind", k)} />
-                <Icon className="size-5 shrink-0 text-gold-700" aria-hidden />
+              <label key={k} className={cx("flex cursor-pointer gap-3 rounded-xl border p-4 text-sm", f.kind === k ? "border-brand-500 bg-brand-50" : "border-line bg-white")}>
+                <input type="radio" name="kind" className="mt-1 accent-brand-500" checked={f.kind === k} onChange={() => set("kind", k)} />
+                <Icon className="size-5 shrink-0 text-brand-700" aria-hidden />
                 <span><span className="block font-medium text-ink">{title}</span><span className="text-stone-500">{text}</span></span>
               </label>
             ))}
@@ -231,7 +231,7 @@ function HeroDialog({ slide, onDone, onClose }: { slide: Slide | null; onDone: (
               <Select label="Text position" value={f.align} onChange={(e) => set("align", e.target.value as "left" | "center")}><option value="left">Left</option><option value="center">Centre</option></Select>
             </div>
             <Input label="Text under the headline (optional)" maxLength={220} value={f.subtext} onChange={(e) => set("subtext", e.target.value)} placeholder="One short sentence" />
-            <label className="block text-sm"><span className="mb-1.5 block font-medium text-stone-700">Photo shade: {f.overlay}%</span><input type="range" min={0} max={80} step={5} value={f.overlay} onChange={(e) => set("overlay", Number(e.target.value))} className="w-full accent-gold-500" /><span className="text-xs text-stone-500">Darker makes the writing easier to read on a bright photo.</span></label>
+            <label className="block text-sm"><span className="mb-1.5 block font-medium text-stone-700">Photo shade: {f.overlay}%</span><input type="range" min={0} max={80} step={5} value={f.overlay} onChange={(e) => set("overlay", Number(e.target.value))} className="w-full accent-brand-500" /><span className="text-xs text-stone-500">Darker makes the writing easier to read on a bright photo.</span></label>
           </div>
         )}
 

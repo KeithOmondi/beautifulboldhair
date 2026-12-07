@@ -18,7 +18,7 @@ export function Badges({ p }: { p: Product }) {
   return (
     <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex flex-col items-start gap-1.5">
       {p.discountPct != null && <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">-{p.discountPct}%</span>}
-      {!p.inStock ? <span className="rounded-full bg-stone-800 px-2.5 py-0.5 text-xs font-bold text-white">Sold out</span> : p.left != null ? <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-ink">Only {p.left} left</span> : p.isNew ? <span className="rounded-full bg-gold-400 px-2.5 py-0.5 text-xs font-bold text-ink">New</span> : null}
+      {!p.inStock ? <span className="rounded-full bg-stone-800 px-2.5 py-0.5 text-xs font-bold text-white">Sold out</span> : p.left != null ? <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-ink">Only {p.left} left</span> : p.isNew ? <span className="rounded-full bg-brand-400 px-2.5 py-0.5 text-xs font-bold text-ink">New</span> : null}
     </span>
   );
 }

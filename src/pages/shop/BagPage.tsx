@@ -71,11 +71,11 @@ export default function BagPage() {
                 <div className="flex justify-between"><dt className="text-stone-600">Subtotal</dt><dd className="font-medium tabular-nums">{money(subtotal)}</dd></div>
                 <div className="flex justify-between"><dt className="text-stone-600">Delivery</dt><dd className="text-stone-500">Worked out at checkout</dd></div>
               </dl>
-              {freeLeft != null && freeLeft > 0 && subtotal > 0 && <p className="mt-3 rounded-lg bg-gold-50 px-3 py-2 text-xs text-gold-800">Add {money(freeLeft)} more for free delivery.</p>}
+              {freeLeft != null && freeLeft > 0 && subtotal > 0 && <p className="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-800">Add {money(freeLeft)} more for free delivery.</p>}
               {problems.length > 0 ? (
                 <p className="mt-4 text-sm text-red-600">Please fix the items marked above to continue.</p>
               ) : (
-                <Link to="/checkout" className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-lg bg-gold-400 font-semibold text-ink hover:bg-gold-300">Checkout</Link>
+                <Link to="/checkout" className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-400 font-semibold text-ink hover:bg-brand-300">Checkout</Link>
               )}
               <Link to="/shop" className="mt-3 block text-center text-sm text-stone-500 underline">Continue shopping</Link>
             </aside>

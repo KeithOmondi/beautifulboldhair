@@ -35,7 +35,7 @@ export default function TeamPage() {
 
   return (
     <div>
-      <PageHeader title="Team" subtitle="Who works here, and when they're bookable." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add team member</Button>} />
+      <PageHeader title="Team" subtitle="Who works here, and when they're bookable." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setEditing("new")}>Add team member</Button>} />
       {spans && (
         <div className="mb-4 flex gap-2" role="group" aria-label="Which team">
           {([["here", "This branch"], ["all", "All branches"]] as const).map(([k, label]) => (
@@ -59,7 +59,7 @@ export default function TeamPage() {
                       <li key={s.id} className={cx("flex items-center gap-3 px-4 py-3", !s.isActive && "opacity-60")}>
                         <Avatar name={s.name} className="size-9" />
                         <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-ink">{s.name}</span><span className="block truncate text-xs text-stone-500">{s.title ?? ROLE_LABEL[s.role]} · {s.phone}</span></span>
-                        <Badge tone="gold">{ROLE_LABEL[s.role]}</Badge>
+                        <Badge tone="brand">{ROLE_LABEL[s.role]}</Badge>
                         {!s.isActive && <Badge>Inactive</Badge>}
                       </li>
                     ))}
@@ -72,7 +72,7 @@ export default function TeamPage() {
       ) : q.isLoading ? <Spinner /> : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {q.data?.map((s) => (
-            <button key={s.id} onClick={() => (mayManage(s) ? setEditing(s) : toast("Only an owner can change a manager or an owner.", { icon: "🔒" }))} className={cx("rounded-xl border border-line bg-white p-5 text-left shadow-sm transition hover:border-gold-400", !s.isActive && "opacity-60", !mayManage(s) && "cursor-default")}>
+            <button key={s.id} onClick={() => (mayManage(s) ? setEditing(s) : toast("Only an owner can change a manager or an owner.", { icon: "🔒" }))} className={cx("rounded-xl border border-line bg-white p-5 text-left shadow-sm transition hover:border-brand-400", !s.isActive && "opacity-60", !mayManage(s) && "cursor-default")}>
               <div className="flex items-center gap-3">
                 <Avatar name={s.name} className="size-11" />
                 <div className="min-w-0">
@@ -81,7 +81,7 @@ export default function TeamPage() {
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <Badge tone="gold">{ROLE_LABEL[s.role]}</Badge>
+                <Badge tone="brand">{ROLE_LABEL[s.role]}</Badge>
                 {s.department && (s.role === "RECEPTIONIST" || s.role === "MANAGER") && <Badge>{s.department}</Badge>}
                 {s.isBookable && s.isActive && <Badge tone="green">Takes bookings</Badge>}
                 {!s.isActive && <Badge>Inactive</Badge>}
@@ -100,7 +100,7 @@ export default function TeamPage() {
 function CredentialsDialog({ name, email, password, onClose }: { name: string; email: string; password: string; onClose: () => void }) {
   const text = `Hi ${name.split(" ")[0]}, you can sign in at ${window.location.origin}/login\nEmail: ${email}\nTemporary password: ${password}\n(You'll choose a new password on first sign in.)`;
   return (
-    <Modal open onClose={onClose} title="Share sign-in details" footer={<Button variant="gold" onClick={onClose}>Done</Button>}>
+    <Modal open onClose={onClose} title="Share sign-in details" footer={<Button variant="brand" onClick={onClose}>Done</Button>}>
       <p className="mb-3 text-sm text-stone-600">Send this to {name}. This temporary password is shown only once.</p>
       <pre className="whitespace-pre-wrap rounded-lg bg-cream p-3 text-sm">{text}</pre>
       <Button className="mt-3" variant="outline" icon={<Copy className="size-4" />} onClick={() => { void navigator.clipboard.writeText(text); toast.success("Copied"); }}>Copy message</Button>
@@ -184,7 +184,7 @@ function StaffDialog({ member, onClose, onCreated }: { member: StaffMember | nul
   const setTime = (n: number, key: "start" | "end", value: string) => setHours({ ...hours, [String(n)]: { ...(hours[String(n)] ?? { start: "09:00", end: "18:00" }), [key]: value } });
 
   return (
-    <Modal open onClose={onClose} wide title={member ? member.name : "Add team member"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={save.isPending} onClick={() => save.mutate()}>{member ? "Save" : "Add & get sign-in details"}</Button></>}>
+    <Modal open onClose={onClose} wide title={member ? member.name : "Add team member"} footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={save.isPending} onClick={() => save.mutate()}>{member ? "Save" : "Add & get sign-in details"}</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }} className="space-y-5">
         {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
         <div className="grid gap-4 sm:grid-cols-2">
@@ -232,12 +232,12 @@ function StaffDialog({ member, onClose, onCreated }: { member: StaffMember | nul
                   <div key={g.name}>
                     <div className="mb-1.5 flex items-center justify-between">
                       <p className="text-sm font-medium text-ink">{g.name}</p>
-                      <button type="button" onClick={() => setServiceIds((cur) => (allOn ? cur.filter((id) => !ids.includes(id)) : [...new Set([...cur, ...ids])]))} className="text-xs text-gold-700 underline">{allOn ? "Clear" : `Select all ${g.name.toLowerCase()}`}</button>
+                      <button type="button" onClick={() => setServiceIds((cur) => (allOn ? cur.filter((id) => !ids.includes(id)) : [...new Set([...cur, ...ids])]))} className="text-xs text-brand-700 underline">{allOn ? "Clear" : `Select all ${g.name.toLowerCase()}`}</button>
                     </div>
                     <div className="grid gap-2 sm:grid-cols-2">
                       {g.items.map((s) => (
-                        <label key={s.id} className={cx("flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm", serviceIds.includes(s.id) ? "border-gold-400 bg-gold-50" : "border-line")}>
-                          <input type="checkbox" className="size-4 accent-gold-500" checked={serviceIds.includes(s.id)} onChange={() => toggleService(s.id)} />
+                        <label key={s.id} className={cx("flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm", serviceIds.includes(s.id) ? "border-brand-400 bg-brand-50" : "border-line")}>
+                          <input type="checkbox" className="size-4 accent-brand-500" checked={serviceIds.includes(s.id)} onChange={() => toggleService(s.id)} />
                           {s.name}
                         </label>
                       ))}
@@ -259,7 +259,7 @@ function StaffDialog({ member, onClose, onCreated }: { member: StaffMember | nul
                 return (
                   <li key={d.n} className="flex flex-wrap items-center gap-3 px-3 py-2">
                     <label className="flex w-20 items-center gap-2 text-sm font-medium">
-                      <input type="checkbox" className="size-4 accent-gold-500" checked={Boolean(h)} onChange={(e) => setDay(d.n, e.target.checked)} /> {d.label}
+                      <input type="checkbox" className="size-4 accent-brand-500" checked={Boolean(h)} onChange={(e) => setDay(d.n, e.target.checked)} /> {d.label}
                     </label>
                     {h ? (
                       <span className="flex items-center gap-2 text-sm">

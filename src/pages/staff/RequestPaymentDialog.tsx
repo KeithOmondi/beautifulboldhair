@@ -54,7 +54,7 @@ export function RequestPaymentDialog({ booking, onClose }: { booking: Target; on
           <Input label="Amount (KES)" type="number" min={1} max={booking.balance} required value={amount} onChange={(e) => setAmount(e.target.value)} error={amount && !amountOk ? `Enter between 1 and ${booking.balance}` : undefined} hint="Lower it for a part payment." />
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={close}>Cancel</Button>
-            <Button type="submit" variant="gold" icon={<Smartphone className="size-4" />} disabled={!amountOk || !phone.trim()} loading={send.isPending}>Send request for {amountOk ? money(amountNum) : "…"}</Button>
+            <Button type="submit" variant="brand" icon={<Smartphone className="size-4" />} disabled={!amountOk || !phone.trim()} loading={send.isPending}>Send request for {amountOk ? money(amountNum) : "…"}</Button>
           </div>
         </form>
       ) : state === "PAID" ? (
@@ -62,7 +62,7 @@ export function RequestPaymentDialog({ booking, onClose }: { booking: Target; on
           <CheckCircle2 className="mx-auto size-12 text-emerald-600" aria-hidden />
           <p className="font-semibold text-ink">{money(status.data!.amount)} received</p>
           <p className="text-sm text-stone-600">The payment is recorded on the booking and the client has an SMS receipt.</p>
-          <Button variant="gold" onClick={close}>Done</Button>
+          <Button variant="brand" onClick={close}>Done</Button>
         </div>
       ) : state === "FAILED" || state === "EXPIRED" || state === "CONFLICT" ? (
         <div className="space-y-4 text-center">
@@ -73,7 +73,7 @@ export function RequestPaymentDialog({ booking, onClose }: { booking: Target; on
           </p>
           <div className="flex justify-center gap-2">
             <Button variant="outline" onClick={close}>Close</Button>
-            {state !== "CONFLICT" && <Button variant="gold" onClick={() => { setRequestId(null); send.reset(); }}>Try again</Button>}
+            {state !== "CONFLICT" && <Button variant="brand" onClick={() => { setRequestId(null); send.reset(); }}>Try again</Button>}
           </div>
         </div>
       ) : (

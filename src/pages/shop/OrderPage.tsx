@@ -87,7 +87,7 @@ export default function OrderPage() {
                 const Icon = s.icon;
                 return (
                   <li key={s.key} className={cx("flex flex-col items-center gap-1.5", done ? "text-ink" : "text-stone-400")}>
-                    <span className={cx("flex size-10 items-center justify-center rounded-full border-2", done ? "border-gold-500 bg-gold-50 text-gold-700" : "border-line")}><Icon className="size-5" aria-hidden /></span>
+                    <span className={cx("flex size-10 items-center justify-center rounded-full border-2", done ? "border-brand-500 bg-brand-50 text-brand-700" : "border-line")}><Icon className="size-5" aria-hidden /></span>
                     {s.label}
                   </li>
                 );

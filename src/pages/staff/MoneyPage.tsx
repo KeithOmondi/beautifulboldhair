@@ -78,7 +78,7 @@ function OwingTab({ items, loading }: { items: Booking[]; loading: boolean }) {
                   <span className="block text-sm font-medium">{b.client.name} · <span className="text-red-600">{money(b.balance)}</span></span>
                   <span className="block truncate text-xs text-stone-500">{b.service.name} · {fmtDateShort(toDateStr(b.startAt))} · paid {money(b.paidTotal)} of {money(b.amountDue)} · {b.client.phone}</span>
                 </span>
-                <Button size="sm" variant="gold" icon={<Smartphone className="size-4" />} onClick={() => setAsking(b)}>Ask to pay</Button>
+                <Button size="sm" variant="brand" icon={<Smartphone className="size-4" />} onClick={() => setAsking(b)}>Ask to pay</Button>
                 <Button size="sm" variant="outline" onClick={() => setPaying(b.id)}>Take cash</Button>
               </li>
             ))}
@@ -119,7 +119,7 @@ function PaymentsTab() {
         <input type="date" aria-label="Date" value={date} max={todayStr()} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-10 rounded-lg border border-line bg-white px-3 text-sm" />
         <Button variant="outline" onClick={() => setDate(addDays(date, -1))}>Previous day</Button>
         <div className="ml-auto flex flex-wrap gap-2 text-sm">
-          <Badge tone="gold">Total {money(total)}</Badge>
+          <Badge tone="brand">Total {money(total)}</Badge>
           <Badge>Cash {money(sum("CASH"))}</Badge>
           <Badge>M-Pesa {money(sum("MPESA"))}</Badge>
           {sum("CARD") !== 0 && <Badge>Card {money(sum("CARD"))}</Badge>}
@@ -210,7 +210,7 @@ function AssignDialog({ payment, onClose }: { payment: PendingPayment; onClose: 
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["pending-payments"] }); void qc.invalidateQueries({ queryKey: ["bookings"] }); void qc.invalidateQueries({ queryKey: ["dashboard"] }); toast.success("Payment matched"); onClose(); },
   });
   return (
-    <Modal open onClose={onClose} title="Match payment to a booking" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" disabled={!bookingId} loading={assign.isPending} onClick={() => assign.mutate()}>Match {money(payment.amount)}</Button></>}>
+    <Modal open onClose={onClose} title="Match payment to a booking" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" disabled={!bookingId} loading={assign.isPending} onClick={() => assign.mutate()}>Match {money(payment.amount)}</Button></>}>
       {assign.isError && <div className="mb-3"><ErrorNote>{errorMessage(assign.error)}</ErrorNote></div>}
       {q.isLoading ? <Spinner /> : (
         <Select label="Booking with a balance" value={bookingId} onChange={(e) => setBookingId(e.target.value)}>
@@ -253,7 +253,7 @@ function CashUpTab({ canApprove }: { canApprove: boolean }) {
           <Input label="Day" type="date" max={todayStr()} value={date} onChange={(e) => setDate(e.target.value)} />
           <Input label="Cash counted (KES)" type="number" min={0} required value={counted} onChange={(e) => setCounted(e.target.value)} />
           <Textarea label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
-          <Button type="submit" variant="gold" className="w-full" loading={create.isPending}>Save cash-up</Button>
+          <Button type="submit" variant="brand" className="w-full" loading={create.isPending}>Save cash-up</Button>
         </form>
       </Card>
 
@@ -300,8 +300,8 @@ function ExpensesTab() {
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <input type="month" aria-label="Month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className="h-10 rounded-lg border border-line bg-white px-3 text-sm" />
-        <Badge tone="gold">{fmtMonth(month)}: {money(total)}</Badge>
-        <Button className="ml-auto" variant="gold" icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>Add expense</Button>
+        <Badge tone="brand">{fmtMonth(month)}: {money(total)}</Badge>
+        <Button className="ml-auto" variant="brand" icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>Add expense</Button>
       </div>
       <Card padded={false}>
         {q.isLoading ? <Spinner /> : q.data?.length === 0 ? <Empty icon={<Receipt className="size-6" />} title="No expenses recorded" hint="Track rent, supplies and more to see your real profit on the dashboard." /> : (
@@ -329,7 +329,7 @@ function AddExpenseDialog({ onClose }: { onClose: () => void }) {
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["expenses"] }); void qc.invalidateQueries({ queryKey: ["dashboard"] }); toast.success("Expense added"); onClose(); },
   });
   return (
-    <Modal open onClose={onClose} title="Add expense" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={m.isPending} onClick={() => m.mutate()}>Add</Button></>}>
+    <Modal open onClose={onClose} title="Add expense" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={m.isPending} onClick={() => m.mutate()}>Add</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); m.mutate(); }} className="space-y-4">
         {m.isError && <ErrorNote>{errorMessage(m.error)}</ErrorNote>}
         <Select label="Category" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</Select>

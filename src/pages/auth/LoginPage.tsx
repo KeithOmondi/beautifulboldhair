@@ -38,18 +38,18 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <BrandMark className="mx-auto mb-4 size-20" />
-          <h1 className="font-display text-3xl font-semibold text-gold-300">{brand?.name ?? "Welcome"}</h1>
+          <h1 className="font-display text-3xl font-semibold text-brand-300">{brand?.name ?? "Welcome"}</h1>
           <p className="mt-1 text-sm tracking-widest text-stone-400 uppercase">Staff sign in</p>
         </div>
         <form onSubmit={submit} className="space-y-4 rounded-2xl bg-white p-6 shadow-xl">
           {error && <ErrorNote>{error}</ErrorNote>}
           <Input label="Email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Input label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-          <Button type="submit" size="lg" className="w-full" variant="gold" loading={busy}>
+          <Button type="submit" size="lg" className="w-full" variant="brand" loading={busy}>
             Sign in
           </Button>
           <p className="text-center text-sm">
-            <Link to="/forgot-password" className="text-gold-700 hover:underline">Forgot your password?</Link>
+            <Link to="/forgot-password" className="text-brand-700 hover:underline">Forgot your password?</Link>
           </p>
         </form>
         <p className="mt-6 text-center text-sm text-stone-400">

@@ -82,12 +82,12 @@ export default function CalendarPage() {
             <button aria-label="Next day" onClick={() => setDate(addDays(date, 1))} className="p-2.5 hover:bg-stone-50"><ChevronRight className="size-4" /></button>
           </div>
           <Button variant="outline" onClick={() => setDate(todayStr())} disabled={isToday}>Today</Button>
-          {canEdit && <Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setCreating({})}>New booking</Button>}
+          {canEdit && <Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setCreating({})}>New booking</Button>}
         </div>
       </div>
 
       <label className="mb-3 flex w-fit items-center gap-2 text-sm text-stone-600">
-        <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} className="size-4 accent-gold-500" />
+        <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} className="size-4 accent-brand-500" />
         Show cancelled
       </label>
 

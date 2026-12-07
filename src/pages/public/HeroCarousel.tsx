@@ -44,10 +44,10 @@ export function HeroSlideView({ s, priority = false }: { s: HeroSlideData; prior
       <div className="absolute inset-0 bg-gradient-to-r from-black to-black/60" style={{ opacity: s.overlay / 100 }} aria-hidden />
       <div className={`relative mx-auto w-full max-w-6xl px-6 py-14 sm:px-10 ${center ? "text-center" : ""}`}>
         <div className={`max-w-xl ${center ? "mx-auto" : ""}`}>
-          {s.eyebrow && <p className="mb-3 inline-block rounded-full border border-gold-300/60 px-3 py-1 text-xs font-medium tracking-widest text-gold-200 uppercase">{s.eyebrow}</p>}
+          {s.eyebrow && <p className="mb-3 inline-block rounded-full border border-brand-300/60 px-3 py-1 text-xs font-medium tracking-widest text-brand-200 uppercase">{s.eyebrow}</p>}
           {s.headline && <h2 className="font-display text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-6xl">{s.headline}</h2>}
           {s.subtext && <p className="mt-4 text-base text-stone-200 sm:text-lg">{s.subtext}</p>}
-          {s.buttonLabel && s.linkTo && <SmartLink to={s.linkTo} className="mt-7 inline-flex h-12 items-center rounded-lg bg-gold-400 px-8 text-base font-semibold text-ink hover:bg-gold-300">{s.buttonLabel}</SmartLink>}
+          {s.buttonLabel && s.linkTo && <SmartLink to={s.linkTo} className="mt-7 inline-flex h-12 items-center rounded-lg bg-brand-400 px-8 text-base font-semibold text-ink hover:bg-brand-300">{s.buttonLabel}</SmartLink>}
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlideData[] }) {
           <button type="button" onClick={() => go(i + 1)} aria-label="Next banner" className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow hover:bg-white sm:flex"><ChevronRight className="size-5" aria-hidden /></button>
           <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-2">
             {slides.map((s, k) => (
-              <button key={s.id} type="button" onClick={() => go(k)} aria-label={`Show banner ${k + 1}`} aria-current={k === i} className={`h-2.5 rounded-full transition-all ${k === i ? "w-7 bg-gold-400" : "w-2.5 bg-white/70 hover:bg-white"}`} />
+              <button key={s.id} type="button" onClick={() => go(k)} aria-label={`Show banner ${k + 1}`} aria-current={k === i} className={`h-2.5 rounded-full transition-all ${k === i ? "w-7 bg-brand-400" : "w-2.5 bg-white/70 hover:bg-white"}`} />
             ))}
           </div>
         </>

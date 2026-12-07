@@ -141,7 +141,7 @@ export default function LandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {d.announcement && (
-        <div className="bg-gold-400 px-4 py-2 text-center text-sm font-medium text-ink">
+        <div className="bg-brand-400 px-4 py-2 text-center text-sm font-medium text-ink">
           <Sparkles className="mr-1.5 inline size-4 align-text-bottom" aria-hidden />{d.announcement}
         </div>
       )}
@@ -149,7 +149,7 @@ export default function LandingPage() {
       {/* Navigation */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <a href="#top" title={salon.name} className="flex min-w-0 items-center gap-2 font-display text-lg font-semibold text-gold-300 sm:text-xl"><BrandMark className="size-9" /><span className="sr-only truncate sm:not-sr-only">{salon.name}</span></a>
+          <a href="#top" title={salon.name} className="flex min-w-0 items-center gap-2 font-display text-lg font-semibold text-brand-300 sm:text-xl"><BrandMark className="size-9" /><span className="sr-only truncate sm:not-sr-only">{salon.name}</span></a>
           <nav aria-label="Sections" className="hidden items-center gap-6 text-sm text-stone-300 md:flex">
             {hasShop && <a href="#shop" className="hover:text-white">Shop</a>}
             {d.gallery.length > 0 && <a href="#work" className="hover:text-white">Our work</a>}
@@ -163,10 +163,10 @@ export default function LandingPage() {
             {hasShop && (
               <Link to="/bag" aria-label={`Your bag, ${bag.count} item${bag.count === 1 ? "" : "s"}`} className="relative rounded-lg p-2 text-stone-200 hover:bg-white/10">
                 <ShoppingBag className="size-5" aria-hidden />
-                {bag.count > 0 && <span className="absolute -top-0.5 -right-0.5 flex min-w-4 items-center justify-center rounded-full bg-gold-400 px-1 text-[10px] font-bold text-ink">{bag.count}</span>}
+                {bag.count > 0 && <span className="absolute -top-0.5 -right-0.5 flex min-w-4 items-center justify-center rounded-full bg-brand-400 px-1 text-[10px] font-bold text-ink">{bag.count}</span>}
               </Link>
             )}
-            <Link to="/book" className="inline-flex h-10 items-center rounded-lg bg-gold-400 px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-gold-300 sm:px-5">Book now</Link>
+            <Link to="/book" className="inline-flex h-10 items-center rounded-lg bg-brand-400 px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-brand-300 sm:px-5">Book now</Link>
           </div>
         </div>
       </header>
@@ -177,14 +177,14 @@ export default function LandingPage() {
         <div className={`mx-auto grid max-w-6xl items-center gap-10 ${hero3.length > 0 ? "lg:grid-cols-2" : "text-center"}`}>
           <div className={hero3.length > 0 ? "text-center lg:text-left" : "mx-auto max-w-3xl"}>
             {d.rating && (
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-4 py-1.5 text-sm text-gold-200">
-                <Star className="size-4 fill-gold-300 text-gold-300" aria-hidden /> {d.rating.average} from {d.rating.count} verified reviews
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/40 px-4 py-1.5 text-sm text-brand-200">
+                <Star className="size-4 fill-brand-300 text-brand-300" aria-hidden /> {d.rating.average} from {d.rating.count} verified reviews
               </p>
             )}
             <h1 className="text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-6xl">{salon.tagline ?? "Beautiful, bold and made for you"}</h1>
             <p className="mt-5 max-w-xl text-base text-stone-300 sm:text-lg lg:mx-0 mx-auto">Choose your service, pick a time that suits you, and get an instant confirmation. It takes about a minute.</p>
             <div className={`mt-8 flex flex-col items-center gap-3 sm:flex-row ${hero3.length > 0 ? "lg:justify-start justify-center" : "justify-center"}`}>
-              <Link to="/book" className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-gold-400 px-8 text-base font-semibold text-ink hover:bg-gold-300 sm:w-auto">Book your appointment</Link>
+              <Link to="/book" className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-400 px-8 text-base font-semibold text-ink hover:bg-brand-300 sm:w-auto">Book your appointment</Link>
               {hasShop ? <Link to="/shop" className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/25 px-8 text-base font-medium text-white hover:bg-white/10 sm:w-auto">Shop wigs & hair</Link> : <a href="#services" className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/25 px-8 text-base font-medium text-white hover:bg-white/10 sm:w-auto">See services & prices</a>}
             </div>
             {d.services.length > 0 && <p className="mt-5 text-sm text-stone-400">Services from {money(Math.min(...d.services.map((x) => x.price)))}</p>}
@@ -211,7 +211,7 @@ export default function LandingPage() {
             const I = Icon as typeof Smartphone;
             return (
               <li key={title as string} className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-50 text-gold-700"><I className="size-5" aria-hidden /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700"><I className="size-5" aria-hidden /></span>
                 <span><span className="block font-semibold text-ink">{title as string}</span><span className="text-stone-500">{text as string}</span></span>
               </li>
             );
@@ -240,20 +240,20 @@ export default function LandingPage() {
 
           {featured.data && featured.data.products.length > 0 && (
             <div className="mb-12">
-              <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">Featured</h3><Link to="/shop" className="text-sm font-medium text-gold-700 underline">See all products</Link></div>
+              <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">Featured</h3><Link to="/shop" className="text-sm font-medium text-brand-700 underline">See all products</Link></div>
               <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">{featured.data.products.map((p) => <ProductCard key={p.id} p={p} />)}</ul>
             </div>
           )}
 
           {offers.data && offers.data.products.length > 0 && (
-            <div className="mb-12 rounded-2xl bg-gold-50 p-4 sm:p-6">
-              <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">On offer</h3><Link to="/shop?sale=1" className="text-sm font-medium text-gold-700 underline">See all offers</Link></div>
+            <div className="mb-12 rounded-2xl bg-brand-50 p-4 sm:p-6">
+              <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">On offer</h3><Link to="/shop?sale=1" className="text-sm font-medium text-brand-700 underline">See all offers</Link></div>
               <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">{offers.data.products.map((p) => <ProductCard key={p.id} p={p} />)}</ul>
             </div>
           )}
 
           <div>
-            <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">New arrivals</h3><Link to="/shop" className="text-sm font-medium text-gold-700 underline">Shop all</Link></div>
+            <div className="mb-4 flex items-end justify-between"><h3 className="font-display text-2xl font-semibold text-ink">New arrivals</h3><Link to="/shop" className="text-sm font-medium text-brand-700 underline">Shop all</Link></div>
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">{shop.data.products.slice(0, 8).map((p) => <ProductCard key={p.id} p={p} />)}</ul>
           </div>
           <div className="mt-8 text-center"><Link to="/shop" className="inline-flex h-12 items-center rounded-lg bg-ink px-8 text-sm font-semibold text-white hover:bg-stone-800">Browse the whole shop</Link></div>
@@ -272,7 +272,7 @@ export default function LandingPage() {
           {categories.length > 1 && (
             <div className="mb-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Service categories">
               {["", ...categories].map((c) => (
-                <button key={c || "all"} type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={`rounded-full border px-4 py-1.5 text-sm ${cat === c ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-gold-400"}`}>{c || "All"}</button>
+                <button key={c || "all"} type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={`rounded-full border px-4 py-1.5 text-sm ${cat === c ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-brand-400"}`}>{c || "All"}</button>
               ))}
             </div>
           )}
@@ -288,11 +288,11 @@ export default function LandingPage() {
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((s) => (
                   <li key={s.id}>
-                    <Link to={`/book?service=${s.id}`} className="relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition hover:border-gold-400 hover:shadow-md">
+                    <Link to={`/book?service=${s.id}`} className="relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition hover:border-brand-400 hover:shadow-md">
                       {s.wasPrice != null && <span className="absolute top-3 left-3 z-10 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">-{Math.round((1 - s.price / s.wasPrice) * 100)}%</span>}
                       {s.image && <img src={s.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />}
                       <span className="flex flex-1 flex-col p-5">
-                      {d.popularServiceIds.includes(s.id) && <span className="mb-2 inline-flex w-fit items-center gap-1 rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-semibold text-gold-800"><Sparkles className="size-3" aria-hidden />Most booked</span>}
+                      {d.popularServiceIds.includes(s.id) && <span className="mb-2 inline-flex w-fit items-center gap-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800"><Sparkles className="size-3" aria-hidden />Most booked</span>}
                       <span className="flex items-start justify-between gap-3">
                         <span className="font-medium text-ink">{s.name}</span>
                         <span className="shrink-0 text-right font-semibold text-ink">{s.wasPrice != null && <span className="mr-1.5 text-xs font-normal text-stone-400 line-through">{money(s.wasPrice)}</span>}<span className={s.wasPrice != null ? "text-red-600" : ""}>{money(s.price)}</span></span>
@@ -300,7 +300,7 @@ export default function LandingPage() {
                       {s.description && <span className="mt-1.5 text-sm text-stone-500">{s.description}</span>}
                       <span className="mt-auto flex items-center justify-between pt-4 text-xs text-stone-500">
                         <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{fmtDuration(s.durationMin)}</span>
-                        <span className="font-medium text-gold-700">Book this →</span>
+                        <span className="font-medium text-brand-700">Book this →</span>
                       </span>
                       </span>
                     </Link>
@@ -325,7 +325,7 @@ export default function LandingPage() {
               ["3", "Confirm", "Pay a small deposit with M-Pesa and get an instant SMS confirmation."],
             ].map(([n, t, text]) => (
               <li key={n}>
-                <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-gold-100 font-display text-xl font-semibold text-gold-800">{n}</span>
+                <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-brand-100 font-display text-xl font-semibold text-brand-800">{n}</span>
                 <h3 className="font-sans text-base font-semibold text-ink">{t}</h3>
                 <p className="mt-1 text-sm text-stone-500">{text}</p>
               </li>
@@ -340,19 +340,19 @@ export default function LandingPage() {
       <section id="visit" className="scroll-mt-16 bg-ink px-4 py-16 text-stone-300 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-semibold text-gold-300">{salon.about ? "About us" : "Visit us"}</h2>
+            <h2 className="text-3xl font-semibold text-brand-300">{salon.about ? "About us" : "Visit us"}</h2>
             {salon.about && <p className="mt-4 whitespace-pre-line leading-relaxed">{salon.about}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link to="/book" className="inline-flex h-11 items-center rounded-lg bg-gold-400 px-6 text-sm font-semibold text-ink hover:bg-gold-300">Book your appointment</Link>
+              <Link to="/book" className="inline-flex h-11 items-center rounded-lg bg-brand-400 px-6 text-sm font-semibold text-ink hover:bg-brand-300">Book your appointment</Link>
               <ShareMenu title={salon.name} text={`Have a look at ${salon.name}`} url={window.location.origin} label="Tell a friend" className="inline-block text-stone-200" />
             </div>
           </div>
           <ul className="space-y-4 text-sm">
-            {salon.address && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden /><span>{salon.address}{mapHref && <> · <a href={mapHref} target="_blank" rel="noreferrer" className="text-gold-300 underline">Get directions</a></>}</span></li>}
-            {salon.hoursText && <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden /><span className="whitespace-pre-line">{salon.hoursText}</span></li>}
-            {salon.phone && <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden /><a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="hover:text-white">{salon.phone}</a></li>}
-            {salon.whatsapp && <li className="flex gap-3"><MessageCircle className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden /><a href={whatsappHref(salon.whatsapp)} target="_blank" rel="noreferrer" className="hover:text-white">Chat on WhatsApp</a></li>}
-            {salon.instagram && <li className="flex gap-3"><AtSign className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden /><a href={`https://instagram.com/${salon.instagram}`} target="_blank" rel="noreferrer" className="hover:text-white">@{salon.instagram}</a></li>}
+            {salon.address && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-brand-300" aria-hidden /><span>{salon.address}{mapHref && <> · <a href={mapHref} target="_blank" rel="noreferrer" className="text-brand-300 underline">Get directions</a></>}</span></li>}
+            {salon.hoursText && <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-brand-300" aria-hidden /><span className="whitespace-pre-line">{salon.hoursText}</span></li>}
+            {salon.phone && <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-brand-300" aria-hidden /><a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="hover:text-white">{salon.phone}</a></li>}
+            {salon.whatsapp && <li className="flex gap-3"><MessageCircle className="mt-0.5 size-5 shrink-0 text-brand-300" aria-hidden /><a href={whatsappHref(salon.whatsapp)} target="_blank" rel="noreferrer" className="hover:text-white">Chat on WhatsApp</a></li>}
+            {salon.instagram && <li className="flex gap-3"><AtSign className="mt-0.5 size-5 shrink-0 text-brand-300" aria-hidden /><a href={`https://instagram.com/${salon.instagram}`} target="_blank" rel="noreferrer" className="hover:text-white">@{salon.instagram}</a></li>}
           </ul>
         </div>
       </section>
@@ -365,7 +365,7 @@ export default function LandingPage() {
         </a>
       )}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-ink/95 p-3 backdrop-blur md:hidden">
-        <Link to="/book" className="flex h-11 items-center justify-center rounded-lg bg-gold-400 text-sm font-semibold text-ink">Book your appointment</Link>
+        <Link to="/book" className="flex h-11 items-center justify-center rounded-lg bg-brand-400 text-sm font-semibold text-ink">Book your appointment</Link>
       </div>
       <div className="h-[68px] md:hidden" aria-hidden />
     </div>
@@ -395,7 +395,7 @@ function Reviews({ reviews, rating }: { reviews: Landing["reviews"]; rating: Lan
           <div className="text-center">
             <p className="font-display text-5xl font-semibold text-ink">{rating.average}</p>
             <p className="mt-1 flex justify-center gap-0.5" aria-label={`${rating.average} out of 5 stars`}>
-              {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`size-4 ${i < Math.round(rating.average) ? "fill-gold-400 text-gold-400" : "text-stone-300"}`} aria-hidden />)}
+              {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`size-4 ${i < Math.round(rating.average) ? "fill-brand-400 text-brand-400" : "text-stone-300"}`} aria-hidden />)}
             </p>
             <p className="mt-1 text-xs text-stone-500">{rating.count} reviews</p>
           </div>
@@ -403,7 +403,7 @@ function Reviews({ reviews, rating }: { reviews: Landing["reviews"]; rating: Lan
             {rating.spread.map((n, i) => (
               <li key={i} className="flex items-center gap-2 text-xs text-stone-600">
                 <span className="w-8 shrink-0">{5 - i} star</span>
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"><span className="block h-full rounded-full bg-gold-400" style={{ width: `${rating.count ? (n / rating.count) * 100 : 0}%` }} /></span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"><span className="block h-full rounded-full bg-brand-400" style={{ width: `${rating.count ? (n / rating.count) * 100 : 0}%` }} /></span>
                 <span className="w-6 shrink-0 text-right">{n}</span>
               </li>
             ))}
@@ -419,18 +419,18 @@ function Reviews({ reviews, rating }: { reviews: Landing["reviews"]; rating: Lan
             {shown.map((r) => (
               <li key={r.id} className="rounded-xl border border-line bg-white p-5 shadow-sm">
                 <p className="flex gap-0.5" aria-label={`${r.rating} out of 5 stars`}>
-                  {Array.from({ length: r.rating }, (_, i) => <Star key={i} className="size-4 fill-gold-400 text-gold-400" aria-hidden />)}
+                  {Array.from({ length: r.rating }, (_, i) => <Star key={i} className="size-4 fill-brand-400 text-brand-400" aria-hidden />)}
                 </p>
                 <blockquote className="mt-3 text-sm text-stone-700">“{r.comment}”</blockquote>
                 <p className="mt-3 flex items-center justify-between text-sm">
                   <span className="font-medium text-ink">{r.name}</span>
-                  <span className="inline-flex items-center gap-1 text-xs text-stone-500"><ShieldCheck className="size-3.5 text-gold-600" aria-hidden /> Verified visit · {fmt(r.date)}</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-stone-500"><ShieldCheck className="size-3.5 text-brand-600" aria-hidden /> Verified visit · {fmt(r.date)}</span>
                 </p>
               </li>
             ))}
           </ul>
           {reviews.length > 6 && !showAll && (
-            <div className="mt-6 text-center"><button onClick={() => setShowAll(true)} className="h-10 rounded-lg border border-line bg-white px-5 text-sm font-medium text-ink hover:border-gold-400">Show more reviews</button></div>
+            <div className="mt-6 text-center"><button onClick={() => setShowAll(true)} className="h-10 rounded-lg border border-line bg-white px-5 text-sm font-medium text-ink hover:border-brand-400">Show more reviews</button></div>
           )}
         </>
       )}

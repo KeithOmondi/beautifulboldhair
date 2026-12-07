@@ -20,7 +20,7 @@ export default function ClientsPage() {
 
   return (
     <div>
-      <PageHeader title="Clients" subtitle="Everyone who has booked with you." actions={<Button variant="gold" icon={<Plus className="size-4" />} onClick={() => setAdding(true)}>Add client</Button>} />
+      <PageHeader title="Clients" subtitle="Everyone who has booked with you." actions={<Button variant="brand" icon={<Plus className="size-4" />} onClick={() => setAdding(true)}>Add client</Button>} />
 
       <div className="relative mb-4 max-w-md">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400" aria-hidden />
@@ -65,7 +65,7 @@ function AddClientDialog({ onClose }: { onClose: () => void }) {
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["clients"] }); toast.success("Client added"); onClose(); },
   });
   return (
-    <Modal open onClose={onClose} title="Add client" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="gold" loading={m.isPending} onClick={() => m.mutate()}>Add client</Button></>}>
+    <Modal open onClose={onClose} title="Add client" footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button variant="brand" loading={m.isPending} onClick={() => m.mutate()}>Add client</Button></>}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); m.mutate(); }} className="space-y-4">
         {m.isError && <ErrorNote>{errorMessage(m.error)}</ErrorNote>}
         <Input label="Name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -93,13 +93,13 @@ function ClientDialog({ id, onClose }: { id: string; onClose: () => void }) {
   });
 
   return (
-    <Modal open onClose={onClose} title="Client" wide footer={draft ? <><Button variant="outline" onClick={() => setDraft(null)}>Discard</Button><Button variant="gold" loading={save.isPending} onClick={() => save.mutate()}>Save changes</Button></> : undefined}>
+    <Modal open onClose={onClose} title="Client" wide footer={draft ? <><Button variant="outline" onClick={() => setDraft(null)}>Discard</Button><Button variant="brand" loading={save.isPending} onClick={() => save.mutate()}>Save changes</Button></> : undefined}>
       {!form || !c ? <Spinner /> : (
         <div className="space-y-5">
           {save.isError && <ErrorNote>{errorMessage(save.error)}</ErrorNote>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label="Name" value={form.name} onChange={(e) => setDraft({ ...form, name: e.target.value })} />
-            <Input label="Phone" value={form.phone} onChange={(e) => setDraft({ ...form, phone: e.target.value })} hint={<a href={telHref(form.phone)} className="text-gold-700 hover:underline">Call this number</a>} />
+            <Input label="Phone" value={form.phone} onChange={(e) => setDraft({ ...form, phone: e.target.value })} hint={<a href={telHref(form.phone)} className="text-brand-700 hover:underline">Call this number</a>} />
           </div>
           <Textarea label="Allergies & notes" value={form.allergies} onChange={(e) => setDraft({ ...form, allergies: e.target.value })} />
           <Toggle checked={form.isBlocked} onChange={(v) => setDraft({ ...form, isBlocked: v })} label="Block this client" hint="Blocked clients can't book online or be booked by staff." />

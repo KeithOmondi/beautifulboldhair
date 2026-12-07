@@ -23,7 +23,7 @@ export default function ShopPage() {
     else next.delete(k);
     setParams(next, { replace: true });
   };
-  const chip = (active: boolean) => cx("rounded-full border px-4 py-1.5 text-sm", active ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-gold-400");
+  const chip = (active: boolean) => cx("rounded-full border px-4 py-1.5 text-sm", active ? "border-ink bg-ink text-white" : "border-line bg-white text-stone-700 hover:border-brand-400");
 
   return (
     <ShopLayout>
@@ -44,7 +44,7 @@ export default function ShopPage() {
         </div>
         {showFilters && (
           <div className="mb-5 flex flex-wrap items-center gap-5 rounded-xl border border-line bg-white p-4 text-sm">
-            <label className="flex items-center gap-2"><input type="checkbox" className="size-4 accent-gold-500" checked={sale} onChange={(e) => set("sale", e.target.checked ? "1" : null)} />Show only products on offer</label>
+            <label className="flex items-center gap-2"><input type="checkbox" className="size-4 accent-brand-500" checked={sale} onChange={(e) => set("sale", e.target.checked ? "1" : null)} />Show only products on offer</label>
             <label className="flex items-center gap-2">Sort by
               <select value={sort} onChange={(e) => set("sort", e.target.value === "new" ? null : e.target.value)} className="h-9 rounded-lg border border-line bg-white px-2">
                 <option value="new">Newest</option>
@@ -52,7 +52,7 @@ export default function ShopPage() {
                 <option value="price_desc">Price: high to low</option>
               </select>
             </label>
-            {q && <button type="button" onClick={() => set("q", null)} className="text-gold-700 underline">Clear search</button>}
+            {q && <button type="button" onClick={() => set("q", null)} className="text-brand-700 underline">Clear search</button>}
           </div>
         )}
 

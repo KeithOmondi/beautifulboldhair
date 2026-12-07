@@ -87,7 +87,7 @@ export default function GalleryPage() {
         actions={
           <>
             <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => void onPick(e.target.files)} />
-            <Button variant="gold" icon={<ImagePlus className="size-4" />} disabled={!q.data?.enabled || busy.length > 0} onClick={() => input.current?.click()}>Add photos</Button>
+            <Button variant="brand" icon={<ImagePlus className="size-4" />} disabled={!q.data?.enabled || busy.length > 0} onClick={() => input.current?.click()}>Add photos</Button>
           </>
         }
       />
