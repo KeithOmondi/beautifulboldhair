@@ -6,6 +6,7 @@ import { useBag } from "../../lib/cart";
 import { money } from "../../lib/format";
 import { usePageMeta } from "../../lib/track";
 import { Button, ErrorNote, Input, Select, Spinner, Textarea, cx } from "../../components/ui";
+import { DemoNote } from "../../components/Demo";
 import { useBagDetails } from "./BagPage";
 import ShopLayout from "./ShopLayout";
 import { img, useShopConfig } from "./shopApi";
@@ -74,6 +75,7 @@ export default function CheckoutPage() {
 
           <section className="space-y-4 rounded-xl border border-line bg-white p-5">
             <h2 className="font-semibold text-ink">Your details</h2>
+            <DemoNote>Use made-up details, for example 0712 345 678. Nothing is charged, delivered or texted.</DemoNote>
             <Input label="Full name" required autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Input label="Phone number" type="tel" required autoComplete="tel" placeholder="0712 345 678" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} hint="We text your order updates here." />

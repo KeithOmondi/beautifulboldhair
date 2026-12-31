@@ -6,6 +6,7 @@ import { api, errorMessage } from "../../lib/api";
 import { fmtDateLong, toDateStr } from "../../lib/format";
 import { usePageMeta } from "../../lib/track";
 import { Button, Card, ErrorNote, Input, Spinner, Textarea, cx } from "../../components/ui";
+import { DemoNote } from "../../components/Demo";
 import PublicShell from "./PublicShell";
 
 interface ReviewInfo {
@@ -116,6 +117,7 @@ export default function ReviewPage() {
           ) : (
             <form onSubmit={verify} className="mt-5 space-y-4">
               <Input label={`Code sent to ${sentTo}`} inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="\d{6}" required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
+              <DemoNote>No text is sent in the demo. Use the code <strong>123456</strong>.</DemoNote>
               <Button type="submit" className="w-full" size="lg" variant="brand" disabled={code.length !== 6} loading={busy}>Confirm</Button>
               <button type="button" onClick={() => void sendCode()} className="block w-full text-center text-sm text-stone-500 underline">Send a new code</button>
             </form>

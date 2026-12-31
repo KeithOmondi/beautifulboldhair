@@ -9,6 +9,7 @@ import { track, usePageMeta } from "../../lib/track";
 import PublicShell from "./PublicShell";
 import { BranchStep, branchLabel, chooseBranch, type PublicBranch } from "./BranchPicker";
 import { publicBranch, setPublicBranch } from "../../lib/branch";
+import { DemoNote } from "../../components/Demo";
 import { OTHER, groupByCategory, orderedCategories } from "../../lib/categories";
 import {
   downloadIcs,
@@ -238,6 +239,7 @@ export default function BookingPage() {
           </div>
           <h1 className="text-2xl font-semibold text-ink">You're booked!</h1>
           <p className="mt-1 text-sm text-stone-500">A confirmation SMS is on its way to {form.phone}.</p>
+          <DemoNote>The real system texts the client now. In the demo no text is sent. Sign in on the staff side to see this booking in the calendar.</DemoNote>
 
           <dl className="mx-auto mt-6 max-w-sm space-y-3 rounded-xl bg-cream p-4 text-left text-sm">
             <Row label="Service" value={confirmed.serviceName} />
@@ -290,6 +292,7 @@ export default function BookingPage() {
               <div className="mt-6 flex items-center justify-center gap-2 text-sm text-stone-500" role="status">
                 <span className="size-2 animate-pulse rounded-full bg-brand-500" /> Waiting for payment…
               </div>
+              <DemoNote>In the demo no request is sent. The payment approves itself in a few seconds.</DemoNote>
               <p className="mt-6 text-xs text-stone-400">Your time is held for a few minutes. Don't close this page.</p>
               <button onClick={() => { setHold(null); setStep("details"); }} className="mt-3 text-sm text-stone-500 underline">Cancel</button>
             </>
@@ -438,6 +441,7 @@ export default function BookingPage() {
           <div className="space-y-4">
             <Input label="Full name" required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             <Input label="Phone number (M-Pesa)" type="tel" inputMode="tel" required autoComplete="tel" placeholder="0712 345 678" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            <DemoNote>Use made-up details, for example 0712 345 678. Nothing is charged and no message is sent.</DemoNote>
             <Textarea
               label="Allergies or sensitivities"
               placeholder="e.g. latex, adhesive, fragrance (optional)"

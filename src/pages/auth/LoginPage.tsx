@@ -5,6 +5,8 @@ import { errorMessage } from "../../lib/api";
 import { Button, ErrorNote, Input } from "../../components/ui";
 import BrandMark from "../../components/BrandMark";
 import { useBrand } from "../../layouts/StaffLayout";
+import { DEMO } from "../../lib/demo";
+import DemoLogin from "./DemoLogin";
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -41,7 +43,7 @@ export default function LoginPage() {
           <h1 className="font-display text-3xl font-semibold text-brand-300">{brand?.name ?? "Welcome"}</h1>
           <p className="mt-1 text-sm tracking-widest text-stone-400 uppercase">Staff sign in</p>
         </div>
-        <form onSubmit={submit} className="space-y-4 rounded-2xl bg-white p-6 shadow-xl">
+        {DEMO ? <DemoLogin /> : <form onSubmit={submit} className="space-y-4 rounded-2xl bg-white p-6 shadow-xl">
           {error && <ErrorNote>{error}</ErrorNote>}
           <Input label="Email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Input label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -51,7 +53,7 @@ export default function LoginPage() {
           <p className="text-center text-sm">
             <Link to="/forgot-password" className="text-brand-700 hover:underline">Forgot your password?</Link>
           </p>
-        </form>
+        </form>}
         <p className="mt-6 text-center text-sm text-stone-400">
           <Link to="/" className="hover:text-white">← Back to booking site</Link>
         </p>

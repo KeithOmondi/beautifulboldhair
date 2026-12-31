@@ -4,6 +4,7 @@ import { CheckCircle2, Smartphone, XCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { api, errorMessage } from "../../lib/api";
 import { money } from "../../lib/format";
+import { DemoNote } from "../../components/Demo";
 import { Button, ErrorNote, Input, Modal, Spinner } from "../../components/ui";
 
 interface Target { id: string; clientName: string; phone: string; balance: number }
@@ -81,6 +82,7 @@ export function RequestPaymentDialog({ booking, onClose }: { booking: Target; on
           <Spinner label="Waiting for the client" />
           <p className="font-semibold text-ink">Prompt sent to {status.data?.phone ?? phone}</p>
           <p className="text-sm text-stone-600">Ask {booking.clientName} to check their phone and enter their M-Pesa PIN. This screen updates by itself.</p>
+          <DemoNote>In the demo no request is sent. The payment approves itself in a few seconds.</DemoNote>
           <Button variant="outline" onClick={close}>Close (it is still recorded when they pay)</Button>
         </div>
       )}

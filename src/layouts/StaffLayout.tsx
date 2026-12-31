@@ -8,6 +8,7 @@ import { Avatar, cx } from "../components/ui";
 import BrandMark from "../components/BrandMark";
 import { useAccess, useBranches, type Access } from "../lib/queries";
 import { setStaffBranch, staffBranch } from "../lib/branch";
+import { DEMO } from "../lib/demo";
 import type { Role } from "../lib/types";
 
 type NavItem = { to: string; label: string; icon: typeof BarChart3; roles: Role[]; /** Only for an owner who manages all branches. */ spans?: boolean; /** Needs this permission (owners always have it; managers only if the owner allows it). */ needs?: keyof Access };
@@ -171,7 +172,7 @@ export default function StaffLayout() {
 
   return (
     <div className="min-h-dvh lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">{sidebar}</aside>
+      <aside className={cx("fixed inset-y-0 left-0 hidden w-64 bg-ink lg:block", DEMO && "pt-10")}>{sidebar}</aside>
 
       {/* mobile top bar */}
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur lg:hidden">

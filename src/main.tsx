@@ -7,6 +7,7 @@ import "./index.css";
 import App from "./App";
 import { AuthProvider } from "./auth/AuthContext";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { DemoBar } from "./components/Demo";
 import { BagProvider } from "./lib/cart";
 import { rememberBranchFromUrl } from "./lib/branch";
 
@@ -24,6 +25,7 @@ createRoot(document.getElementById("root")!).render(
       <ErrorBoundary>
         <BrowserRouter>
           <AuthProvider>
+            <DemoBar />
             <BagProvider>
               <App />
             </BagProvider>

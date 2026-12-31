@@ -5,6 +5,7 @@ import { api } from "../../lib/api";
 import { fmtDateTime, money } from "../../lib/format";
 import { usePageMeta } from "../../lib/track";
 import { Spinner, cx } from "../../components/ui";
+import { DemoNote } from "../../components/Demo";
 import ShopLayout from "./ShopLayout";
 import { img, type ShopConfig } from "./shopApi";
 
@@ -67,6 +68,7 @@ export default function OrderPage() {
             <Spinner label="Waiting for your M-Pesa payment" />
             <h1 className="mt-2 text-2xl font-semibold text-ink">Check your phone</h1>
             <p className="mt-2 text-sm text-stone-600"><Smartphone className="mr-1 inline size-4 align-text-bottom" aria-hidden />Enter your M-Pesa PIN to pay <strong>{money(o.total)}</strong>. This page updates by itself.</p>
+            <DemoNote>In the demo no request is sent. The payment approves itself in a few seconds.</DemoNote>
           </div>
         ) : failed ? (
           <div className="rounded-2xl border border-line bg-white p-8 text-center">

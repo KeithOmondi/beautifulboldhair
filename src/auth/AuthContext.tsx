@@ -9,6 +9,8 @@ interface AuthState {
   /** true until we know whether a session cookie exists */
   loading: boolean;
   login: (email: string, password: string) => Promise<SessionUser>;
+  /** Demo build only: one-click sign-in as a sample person. */
+  demoLogin: (role: SessionUser["role"]) => Promise<SessionUser>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -56,6 +58,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return data.user;
   }, []);
 
+  const demoLogin = useCallback(async (role: SessionUser["role"]) => {
+    setStaffBranch(null);
+    qc.clear(); // the previous role's data and permissions must not linger
+    const { data } = await api.post<{ user: SessionUser }>("/demo/login", { role });
+    setUser(data.user);
+    return data.user;
+  }, [qc]);
+
   const logout = useCallback(async () => {
     try {
       await api.post("/auth/logout");
@@ -66,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [qc]);
 
-  const value = useMemo(() => ({ user, loading, login, logout, refreshUser }), [user, loading, login, logout, refreshUser]);
+  const value = useMemo(() => ({ user, loading, login, demoLogin, logout, refreshUser }), [user, loading, login, demoLogin, logout, refreshUser]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
