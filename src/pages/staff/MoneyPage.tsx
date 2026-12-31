@@ -93,7 +93,7 @@ function OwingTab({ items, loading }: { items: Booking[]; loading: boolean }) {
 
 /* ═══ Payments ═══════════════════════════════════════════════════════ */
 
-type PaymentRow = Payment & { booking: { id: string; price: number; discount: number; client: { name: string }; service: { name: string } } | null; notes: string | null };
+type PaymentRow = Payment & { booking: { id: string; price: number; discount: number; client: { name: string }; service: { name: string } } | null; /** Set when the money was for an online shop order. */ shopOrder?: { orderNo: number; name: string } | null; notes: string | null };
 
 function PaymentsTab() {
   const access = useAccess();
@@ -132,9 +132,9 @@ function PaymentsTab() {
               <li key={p.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
                 <span className="w-12 text-sm tabular-nums text-stone-500">{fmtTime(p.createdAt)}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{p.booking?.client.name ?? "Unlinked payment"}</span>
+                  <span className="block truncate text-sm font-medium">{p.booking?.client.name ?? p.shopOrder?.name ?? "Unlinked payment"}</span>
                   <span className="block truncate text-xs text-stone-500">
-                    {p.booking?.service.name ?? "—"} · {p.kind === "DEPOSIT" && (!p.booking || p.amount < p.booking.price - p.booking.discount) ? "Deposit" : p.kind === "DEPOSIT" ? "Paid in full" : p.kind === "REFUND" ? "Refund" : "Payment"} · {p.method === "MPESA" ? `M-Pesa ${p.mpesaReceipt ?? ""}` : p.method === "CASH" ? "Cash" : "Card"}
+                    {p.booking?.service.name ?? (p.shopOrder ? `Shop order WO-${1000 + p.shopOrder.orderNo}` : "—")} · {p.kind === "DEPOSIT" && (!p.booking || p.amount < p.booking.price - p.booking.discount) ? "Deposit" : p.kind === "DEPOSIT" ? "Paid in full" : p.kind === "REFUND" ? "Refund" : "Payment"} · {p.method === "MPESA" ? `M-Pesa ${p.mpesaReceipt ?? ""}` : p.method === "CASH" ? "Cash" : "Card"}
                   </span>
                 </span>
                 <span className={`text-sm font-semibold tabular-nums ${p.amount < 0 ? "text-red-600" : ""}`}>{money(p.amount)}</span>
